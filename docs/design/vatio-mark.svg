@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Vatio, "La V que carga". Approved 2026-12-04.
+       Left arm whole; right arm cut in three, last stretch dimmed (32 %).
+       Stroke 112 on a 1024 grid, round outer caps, round join at the vertex.
+       Cuts are 30 wide, perpendicular to the right arm. -->
+  <rect width="1024" height="1024" fill="#141516"/>
+  <mask id="cuts">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <path d="M 502 550 L 682 640" stroke="#000" stroke-width="30"/>
+    <path d="M 573 418 L 753 508" stroke="#000" stroke-width="30"/>
+  </mask>
+  <g mask="url(#cuts)" fill="none" stroke="#D4F53C" stroke-width="112">
+    <path d="M 290 330 L 512 744 L 663 462.5" stroke-linejoin="round"/>
+    <path d="M 290 330 L 300 348.6" stroke-linecap="round"/>
+    <path d="M 663 462.5 L 734 330" stroke-linecap="round" opacity=".32"/>
+  </g>
+</svg>

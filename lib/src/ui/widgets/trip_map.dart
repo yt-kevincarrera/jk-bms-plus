@@ -31,11 +31,14 @@ const String tripMapUserAgentPackage = 'dev.selector.jk_bms';
 const String tripMapTileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 /// The colours the route is drawn in, slowest (or least power) first.
+///
+/// A data ramp of its own, not theme roles: it is drawn over map tiles, where
+/// the interface's ink would vanish, and it encodes speed or power, not state.
 const List<Color> tripMapPalette = [
-  AppTheme.cool,
-  AppTheme.good,
-  AppTheme.watch,
-  AppTheme.bad,
+  Color(0xFF3B6FD8),
+  Color(0xFF1FA37A),
+  Color(0xFFE8A317),
+  Color(0xFFE5484D),
 ];
 
 /// The points worth drawing: on the planet, and not the 0,0 a fix with no

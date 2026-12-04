@@ -11,7 +11,7 @@ import '../cell_history_screen.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/cockpit.dart';
-import '../widgets/gauges.dart';
+import '../widgets/cell_deviation.dart';
 
 /// Every cell at once, coloured by how far it sits from the pack average.
 ///
@@ -23,8 +23,8 @@ class CellsTab extends StatelessWidget {
   final BmsService service;
   final BmsSnapshot? snapshot;
 
-  static const double _watchDeviation = 0.015;
-  static const double _badDeviation = 0.035;
+  static const double _watchDeviation = cellWatchDeviation;
+  static const double _badDeviation = cellBadDeviation;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +45,19 @@ class CellsTab extends StatelessWidget {
     final stoppedByHeat =
         ant != null && antBalancerFaultCodes.contains(ant.balancerCode);
 
+    // The cell furthest from the average, named only once it is worth a look.
+    var worst = 0;
+    for (var i = 1; i < s.cellVoltages.length; i++) {
+      if ((s.cellVoltages[i] - avg).abs() >
+          (s.cellVoltages[worst] - avg).abs()) {
+        worst = i;
+      }
+    }
+    final worstDeviation = s.cellVoltages.isEmpty
+        ? 0.0
+        : (s.cellVoltages[worst] - avg).abs();
+    final flagged = worstDeviation > _watchDeviation;
+
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
@@ -53,9 +66,15 @@ class CellsTab extends StatelessWidget {
           items: [
             TelemetryDatum(
               t.cellDelta,
-              s.deltaCellVoltage.toStringAsFixed(3),
-              unit: 'V',
+              (s.deltaCellVoltage * 1000).round().toString(),
+              unit: 'mV',
               color: _colourFor(context, s.deltaCellVoltage / 2),
+              note: flagged ? t.cellsWatchOne(worst + 1) : null,
+              noteColor: flagged
+                  ? (worstDeviation > _badDeviation
+                        ? context.colors.bad
+                        : context.colors.watch)
+                  : null,
             ),
             TelemetryDatum(t.average, avg.toStringAsFixed(3), unit: 'V'),
           ],
@@ -67,7 +86,7 @@ class CellsTab extends StatelessWidget {
               _extremeLine(
                 context,
                 Icons.arrow_downward,
-                context.colors.watch,
+                context.colors.textSecondary,
                 t.cellsLowest(
                   s.minCellIndex,
                   s.minCellVoltage.toStringAsFixed(3),
@@ -76,7 +95,7 @@ class CellsTab extends StatelessWidget {
               _extremeLine(
                 context,
                 Icons.arrow_upward,
-                context.colors.cool,
+                context.colors.textSecondary,
                 t.cellsHighest(
                   s.maxCellIndex,
                   s.maxCellVoltage.toStringAsFixed(3),
@@ -86,41 +105,23 @@ class CellsTab extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: LayoutBuilder(
-            builder: (context, constraints) => GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount:
-                    (constraints.maxWidth /
-                            (MediaQuery.textScalerOf(context).scale(16) > 23
-                                ? 150
-                                : 84))
-                        .floor()
-                        .clamp(1, 6),
-                mainAxisSpacing: 8,
-                crossAxisSpacing: 8,
-                mainAxisExtent:
-                    MediaQuery.textScalerOf(
-                      context,
-                    ).scale(hasResistances ? 60 : 44) +
-                    28,
-              ),
-              itemCount: s.cellVoltages.length,
-              itemBuilder: (context, i) => CellTile(
-                index: i + 1,
-                voltage: s.cellVoltages[i],
-                deviation: s.cellVoltages[i] - avg,
-                color: _cellColour(context, s, i + 1, s.cellVoltages[i] - avg),
-                balancing: i < balancing.length && balancing[i],
-                isExtreme: i + 1 == s.minCellIndex || i + 1 == s.maxCellIndex,
-                resistance:
-                    s.cellResistances != null && i < s.cellResistances!.length
-                    ? s.cellResistances![i]
-                    : null,
-              ),
-            ),
+          padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
+          child: CellDeviationChart(
+            volts: s.cellVoltages,
+            average: avg,
+            watchVolts: _watchDeviation,
+            badVolts: _badDeviation,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 0),
+          child: CellTable(
+            volts: s.cellVoltages,
+            colours: [
+              for (final v in s.cellVoltages) _cellColour(context, v - avg),
+            ],
+            balancing: balancing,
+            resistances: hasResistances ? s.cellResistances : null,
           ),
         ),
         Padding(
@@ -288,21 +289,10 @@ class CellsTab extends StatelessWidget {
     return context.colors.good;
   }
 
-  /// Colour for one cell in the grid.
-  ///
-  /// Neutral is the default on purpose: colour every cell and none of them
-  /// stands out. Only the two that matter get a tone — the lowest in amber,
-  /// because that is the cell that decides when the pack cuts off, and the
-  /// highest in cyan — plus anything genuinely out of range in red.
-  Color _cellColour(
-    BuildContext context,
-    BmsSnapshot s,
-    int oneBased,
-    double deviation,
-  ) {
+  /// Colour for one cell: ink unless it is out of line. Being the highest or
+  /// the lowest of twenty cells within a few millivolts is not news.
+  Color _cellColour(BuildContext context, double deviation) {
     if (deviation.abs() > _badDeviation) return context.colors.bad;
-    if (oneBased == s.minCellIndex) return context.colors.watch;
-    if (oneBased == s.maxCellIndex) return context.colors.cool;
     if (deviation.abs() > _watchDeviation) return context.colors.watch;
     return context.colors.textPrimary;
   }

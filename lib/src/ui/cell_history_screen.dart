@@ -7,6 +7,7 @@ import '../data/repository.dart';
 import '../metrics/cell_history.dart';
 import '../metrics/charge_session.dart';
 import 'theme.dart';
+import 'widgets/cell_deviation.dart';
 import 'widgets/common.dart';
 
 /// Which stretch of a pack's readings to draw.
@@ -200,6 +201,17 @@ class _CellHistoryScreenState extends State<CellHistoryScreen> {
           );
         }
         final ext = h.extremes();
+        // Amber only when the lowest cell actually fell out of line at some
+        // point; the lowest of twenty cells within a few millivolts is not a
+        // state, and colouring it one cried wolf on every healthy pack.
+        final lowTone = switch (ext.lowest) {
+          final c?
+              when h.points.any(
+                (p) => p.average - p.cells[c - 1] > cellWatchDeviation,
+              ) =>
+            context.colors.watch,
+          _ => context.colors.textSecondary,
+        };
         final bucket = CellHistory.bucketFor(w.from, w.to);
         return Section(
           title: _rangeTitle(t),
@@ -251,20 +263,18 @@ class _CellHistoryScreenState extends State<CellHistoryScreen> {
                 to: w.to,
                 deviation: _deviation,
                 lowest: ext.lowest,
+                lowestColour: lowTone,
                 highest: ext.highest,
                 picked: _picked,
               ),
             ),
             const SizedBox(height: 12),
             if (ext.lowest != null)
-              _Legend(
-                colour: context.colors.watch,
-                label: t.cellHistoryLowest(ext.lowest!),
-              ),
+              _Legend(colour: lowTone, label: t.cellHistoryLowest(ext.lowest!)),
             if (ext.highest != null && ext.highest != ext.lowest) ...[
               const SizedBox(height: 4),
               _Legend(
-                colour: context.colors.cool,
+                colour: context.colors.textSecondary,
                 label: t.cellHistoryHighest(ext.highest!),
               ),
             ],
@@ -340,6 +350,7 @@ class _CellChart extends StatelessWidget {
     required this.to,
     required this.deviation,
     required this.lowest,
+    required this.lowestColour,
     required this.highest,
     required this.picked,
   });
@@ -349,6 +360,7 @@ class _CellChart extends StatelessWidget {
   final DateTime to;
   final bool deviation;
   final int? lowest;
+  final Color lowestColour;
   final int? highest;
   final int? picked;
 
@@ -382,9 +394,8 @@ class _CellChart extends StatelessWidget {
         if (c != lowest && c != highest && c != picked)
           line(c, context.colors.textFaint.withValues(alpha: 0.45), 1),
       if (highest case final c? when c != picked)
-        line(c, context.colors.cool, 2.2),
-      if (lowest case final c? when c != picked)
-        line(c, context.colors.watch, 2.2),
+        line(c, context.colors.textSecondary, 2.2),
+      if (lowest case final c? when c != picked) line(c, lowestColour, 2.2),
       if (picked case final c?) line(c, context.colors.textPrimary, 2.4),
     ];
 

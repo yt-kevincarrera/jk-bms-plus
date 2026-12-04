@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar glyph: the Vatio V, white, from docs/design/vatio-mark.svg.
+     Android reads only the alpha, so the dimmed last stretch stays dimmed.
+     Vector drawables have no masks, so the right arm is drawn as its three
+     pieces, each ending where a cut starts. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="600"
+    android:viewportHeight="600">
+    <group
+        android:translateX="-212"
+        android:translateY="-237">
+        <!-- Left arm, the vertex, and the right arm up to the first cut. -->
+        <path
+            android:pathData="M290,330 L512,744 L584.83,608.18"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="112"
+            android:strokeLineJoin="round"
+            android:strokeLineCap="butt" />
+        <!-- Round cap at the top of the left arm. -->
+        <path
+            android:pathData="M234,330 a56,56 0 1,0 112,0 a56,56 0 1,0 -112,0 Z"
+            android:fillColor="#FFFFFFFF" />
+        <!-- Between the cuts. -->
+        <path
+            android:pathData="M599.01,581.74 L655.91,475.62"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="112"
+            android:strokeLineCap="butt" />
+        <!-- The last stretch, not full yet. -->
+        <path
+            android:pathData="M719.44,475.64 L783.35,356.46 A56,56 0 0,0 684.65,303.54 L620.74,422.72 Z"
+            android:fillColor="#FFFFFFFF"
+            android:fillAlpha="0.32" />
+    </group>
+</vector>

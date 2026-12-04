@@ -195,8 +195,6 @@ class _NowTabState extends State<NowTab> {
     final estimator = service.rangeEstimator;
     final outlook = service.rangeOutlook;
 
-    final (low, high) = outlook.nowBandKm ?? (0.0, 0.0);
-
     final status = packStatusOf(s, chemistry: service.cutoffChemistry);
 
     // Whether the charge percentage can be taken at face value. The gauge and
@@ -218,23 +216,29 @@ class _NowTabState extends State<NowTab> {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
-        StatusBand(
-          health: status.health,
-          message: _statusMessage(t, status),
-          // The band is tappable so "why does it say that" has an answer one
-          // finger away, instead of being a colour you learn to ignore.
-          explanation: t.statusExplain,
-          badge: s.balancerActive
-              // Named, not just "working": on its own in the band a bare
-              // state word says nothing about what is doing it.
-              ? Pill(
-                  t.balancerBadge,
-                  color: context.colors.cool,
-                  icon: Icons.bolt,
-                )
-              : null,
+        // An alert on screen speaks for the pack while it lasts; a quiet
+        // "Todo en orden" above it would contradict it.
+        _AlertBanner(
+          service: service,
+          settings: widget.settings,
+          statusIsQuiet: status.health == PackHealth.good,
+          statusLine: StatusBand(
+            health: status.health,
+            message: _statusMessage(t, status),
+            // The band is tappable so "why does it say that" has an answer one
+            // finger away, instead of being a colour you learn to ignore.
+            explanation: t.statusExplain,
+            badge: s.balancerActive
+                // Named, not just "working": on its own in the band a bare
+                // state word says nothing about what is doing it.
+                ? Pill(
+                    t.balancerBadge,
+                    color: context.colors.textSecondary,
+                    icon: Icons.bolt,
+                  )
+                : null,
+          ),
         ),
-        _AlertBanner(service: service, settings: widget.settings),
         const SizedBox(height: 6),
         RangeInstrument(
           rangeLabel: t.rangeCurrent,
@@ -242,9 +246,19 @@ class _NowTabState extends State<NowTab> {
           soc: s.soc,
           socLabel: t.soc,
           band: outlook.hasLearned
-              ? t.rangeBand(low.toStringAsFixed(0), high.toStringAsFixed(0))
+              ? [
+                  if (outlook.nowBandKm case (final low, final high))
+                    t.rangeBand(
+                      low.toStringAsFixed(0),
+                      high.toStringAsFixed(0),
+                    ),
+                  if (estimator.hasLearned)
+                    '${estimator.whPerKm.toStringAsFixed(0)} Wh/km',
+                ].join(' · ')
               : t.rangeNoneLearned,
           capacity: '${s.remainingCapacityAh.toStringAsFixed(1)} Ah',
+          lowCharge: service.alerts.lowChargeWarn,
+          criticalCharge: service.alerts.criticalChargeWarn,
           note: switch (drift) {
             SocDrift.aheadOfCells => t.socNoteAhead,
             SocDrift.behindCells => t.socNoteBehind,
@@ -261,17 +275,6 @@ class _NowTabState extends State<NowTab> {
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
           child: _FullPackRange(outlook: outlook, t: t),
         ),
-        if (estimator.hasLearned)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
-            child: Text(
-              '${estimator.whPerKm.toStringAsFixed(0)} Wh/km',
-              style: TextStyle(
-                fontSize: 13,
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ),
         TelemetryStrip(
           items: [
             TelemetryDatum(
@@ -331,7 +334,7 @@ class _NowTabState extends State<NowTab> {
                     for (final x in history.recent(const Duration(minutes: 5)))
                       x.power,
                   ],
-                  color: context.colors.cool,
+                  color: context.colors.textSecondary,
                 ),
               ],
             ),
@@ -473,7 +476,7 @@ class _TripStripState extends State<_TripStrip> {
     final active = trip.isActive;
     final primary = !active && !widget.service.autoTripWaitingForGps;
     final tone = switch (trip.state) {
-      TripState.recording => context.colors.good,
+      TripState.recording => context.colors.volt,
       TripState.paused => context.colors.watch,
       TripState.idle => context.colors.textSecondary,
     };
@@ -486,7 +489,7 @@ class _TripStripState extends State<_TripStrip> {
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
           decoration: BoxDecoration(
-            color: primary ? context.colors.good : context.colors.surfaceRaised,
+            color: primary ? context.colors.volt : context.colors.surfaceRaised,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: active
@@ -500,7 +503,7 @@ class _TripStripState extends State<_TripStrip> {
               Icon(
                 active ? Icons.fiber_manual_record : Icons.route_outlined,
                 size: 16,
-                color: primary ? context.colors.ink : tone,
+                color: primary ? context.colors.onVolt : tone,
               ),
               const SizedBox(width: 10),
               if (!active)
@@ -515,7 +518,7 @@ class _TripStripState extends State<_TripStrip> {
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: primary
-                              ? context.colors.ink
+                              ? context.colors.onVolt
                               : context.colors.textPrimary,
                         ),
                       ),
@@ -568,7 +571,9 @@ class _TripStripState extends State<_TripStrip> {
               Icon(
                 Icons.chevron_right,
                 size: 18,
-                color: primary ? context.colors.ink : context.colors.textFaint,
+                color: primary
+                    ? context.colors.onVolt
+                    : context.colors.textFaint,
               ),
             ],
           ),
@@ -622,7 +627,7 @@ class _FullPackRange extends StatelessWidget {
             ? t.rangeFullNeedsChemistry
             : t.rangeFullUnknown,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           height: 1.35,
           color: context.colors.textFaint,
         ),
@@ -634,36 +639,51 @@ class _FullPackRange extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          t.rangeFull,
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.6,
-            color: context.colors.textFaint,
-          ),
-        ),
-        const SizedBox(height: 1),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 12,
+          runSpacing: 2,
           children: [
-            Text(full.toStringAsFixed(0), style: AppTheme.readout(22)),
-            const SizedBox(width: 3),
             Text(
-              'km',
-              style: TextStyle(fontSize: 11, color: context.colors.textFaint),
+              t.rangeFull,
+              style: TextStyle(
+                fontSize: 14,
+                color: context.colors.textSecondary,
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(full.toStringAsFixed(0), style: AppTheme.readout(22)),
+                const SizedBox(width: 3),
+                Text(
+                  'km',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+                if (band != null) ...[
+                  const SizedBox(width: 8),
+                  Text(
+                    t.rangeFullBand(
+                      band.$1.toStringAsFixed(0),
+                      band.$2.toStringAsFixed(0),
+                    ),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.colors.textFaint,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),
-        if (band != null)
-          Text(
-            t.rangeFullBand(
-              band.$1.toStringAsFixed(0),
-              band.$2.toStringAsFixed(0),
-            ),
-            style: TextStyle(fontSize: 10, color: context.colors.textFaint),
-          ),
+        const SizedBox(height: 2),
         Text(
           outlook.fullFromMeasuredCapacity
               ? t.rangeFullFromMeasured
@@ -671,11 +691,9 @@ class _FullPackRange extends StatelessWidget {
               ? t.rangeFullFromBms
               : t.rangeFullFromAdvert,
           style: TextStyle(
-            fontSize: 10,
-            height: 1.3,
-            color: outlook.fullFromMeasuredCapacity
-                ? context.colors.good
-                : context.colors.textFaint,
+            fontSize: 12,
+            height: 1.35,
+            color: context.colors.textFaint,
           ),
         ),
       ],
@@ -754,17 +772,17 @@ Widget _chargeEta(
   final hasTime = left != null && left != Duration.zero;
 
   return Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
     child: Container(
       decoration: BoxDecoration(
-        color: context.colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.colors.hairline),
+        border: Border.symmetric(
+          horizontal: BorderSide(color: context.colors.hairline),
+        ),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: [
-          Icon(Icons.bolt, size: 18, color: context.colors.cool),
+          Icon(Icons.bolt, size: 18, color: context.colors.volt),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -775,8 +793,8 @@ Widget _chargeEta(
                   hasTime ? '${t.etaFull} $label' : label,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.cool,
+                    fontWeight: FontWeight.w500,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 if (eta.socLooksOptimistic)
@@ -817,7 +835,7 @@ Widget _chargerState(BuildContext context, AppL10n t, BmsSnapshot s) {
   ];
   if (parts.isEmpty) return const SizedBox.shrink();
   return Padding(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+    padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
     child: Text(
       '${t.nowChargerByBms}: ${parts.join('  ·  ')}',
       style: TextStyle(
@@ -856,10 +874,20 @@ String _statusMessage(AppL10n t, PackStatus status) {
 /// The buzz is what reaches you while riding; this is what tells you what the
 /// buzz was about when you next look down.
 class _AlertBanner extends StatefulWidget {
-  const _AlertBanner({required this.service, required this.settings});
+  const _AlertBanner({
+    required this.service,
+    required this.settings,
+    required this.statusLine,
+    required this.statusIsQuiet,
+  });
 
   final BmsService service;
   final AppSettings settings;
+
+  /// The pack's own status line, shown when no alert is, and kept beside an
+  /// alert when it has something of its own to say.
+  final Widget statusLine;
+  final bool statusIsQuiet;
 
   @override
   State<_AlertBanner> createState() => _AlertBannerState();
@@ -944,8 +972,16 @@ class _AlertBannerState extends State<_AlertBanner> {
   @override
   Widget build(BuildContext context) {
     final alert = _latest;
-    if (alert == null) return const SizedBox.shrink();
+    if (alert == null) return widget.statusLine;
+    final banner = _banner(context, alert);
+    if (widget.statusIsQuiet) return banner;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [widget.statusLine, banner],
+    );
+  }
 
+  Widget _banner(BuildContext context, _Shown alert) {
     final t = AppL10n.of(context);
     final tone = alert.critical ? context.colors.bad : context.colors.watch;
 

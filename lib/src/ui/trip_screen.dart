@@ -127,6 +127,16 @@ class _TripScreenState extends State<TripScreen> {
     final stale = age != null && age > const Duration(seconds: 10);
     String withAge(String value) =>
         stale ? '$value  ·  ${_ago(t, age)}' : value;
+    final outlook = widget.service.rangeOutlook;
+    // No band when there is no figure to bracket: at the cutoff a learned
+    // range has nothing left, and "entre 0 y 0 km" said nothing.
+    final band = switch (outlook.nowBandKm) {
+      (final low, final high) => t.rangeBand(
+        low.toStringAsFixed(0),
+        high.toStringAsFixed(0),
+      ),
+      null => outlook.hasLearned ? null : t.rangeNoneLearned,
+    };
 
     // Riding is the case this screen exists for, so the awake setting is
     // honoured here too rather than only on the live tab.
@@ -146,7 +156,7 @@ class _TripScreenState extends State<TripScreen> {
                   TripState.idle => t.tripIdle,
                 },
                 color: switch (trip.state) {
-                  TripState.recording => context.colors.good,
+                  TripState.recording => context.colors.volt,
                   TripState.paused => context.colors.watch,
                   TripState.idle => context.colors.textFaint,
                 },
@@ -190,63 +200,73 @@ class _TripScreenState extends State<TripScreen> {
                         ),
                       ),
                     ),
-                  RidingSpeedometer(
-                    value: speed?.toStringAsFixed(0) ?? '--',
-                    available: speed != null,
+                  RideHeadline(
+                    speedLabel: t.tripSpeed,
+                    speed: speed?.toStringAsFixed(0) ?? '--',
+                    speedAvailable: speed != null,
+                    rangeLabel: t.tripRangeLeft,
+                    range: outlook.nowKm?.toStringAsFixed(0) ?? '--',
+                    rangeAvailable: outlook.nowKm != null && !stale,
+                    rangeNote: snapshot == null
+                        ? null
+                        : band == null
+                        ? (stale ? _ago(t, age) : null)
+                        : withAge(band),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: CockpitPanel(
-                      padding: EdgeInsets.zero,
-                      child: TelemetryStrip(
-                        size: 44,
-                        items: [
-                          TelemetryDatum(
-                            t.tripDistance,
-                            trip.distanceKm.toStringAsFixed(2),
-                            unit: 'km',
+                  if (snapshot != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ChargeSegments(
+                            soc: snapshot.soc,
+                            label: withAge(t.soc),
+                            low: widget.service.alerts.lowChargeWarn,
+                            critical: widget.service.alerts.criticalChargeWarn,
                           ),
-                          TelemetryDatum(
-                            t.tripMoving,
-                            _clock(trip.movingDuration),
-                            note:
-                                '${t.tripElapsed}: ${_clock(trip.totalDuration)}',
+                          const SizedBox(height: 8),
+                          Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.end,
+                            spacing: 16,
+                            children: [
+                              InstrumentReading(
+                                snapshot.soc.toStringAsFixed(0),
+                                unit: '%',
+                                size: 30,
+                                color: stale
+                                    ? context.colors.textFaint
+                                    : context.colors.textPrimary,
+                              ),
+                              Text(
+                                '${snapshot.remainingCapacityAh.toStringAsFixed(1)} Ah',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: context.colors.textSecondary,
+                                  fontFeatures: AppTheme.tabular,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
-                  ),
-                  if (snapshot != null) ...[
-                    TelemetryStrip(
-                      size: 32,
-                      items: [
-                        TelemetryDatum(
-                          t.rangeCurrent,
-                          widget.service.rangeOutlook.nowKm?.toStringAsFixed(
-                                0,
-                              ) ??
-                              '--',
-                          unit: 'km',
-                          note: stale ? _ago(t, age) : null,
-                        ),
-                        TelemetryDatum(
-                          withAge(t.soc),
-                          snapshot.soc.toStringAsFixed(0),
-                          unit: '%',
-                          color: stale
-                              ? context.colors.textFaint
-                              : context.colors.good,
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 18),
-                      child: ChargeSegments(
-                        soc: snapshot.soc,
-                        label: withAge(t.soc),
+                  TelemetryStrip(
+                    size: 44,
+                    items: [
+                      TelemetryDatum(
+                        t.tripDistance,
+                        trip.distanceKm.toStringAsFixed(2),
+                        unit: 'km',
                       ),
-                    ),
-                  ],
+                      TelemetryDatum(
+                        t.tripMoving,
+                        _clock(trip.movingDuration),
+                        note: '${t.tripElapsed}: ${_clock(trip.totalDuration)}',
+                      ),
+                    ],
+                  ),
                   TelemetryStrip(
                     size: 30,
                     items: [

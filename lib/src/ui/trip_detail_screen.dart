@@ -477,7 +477,7 @@ class _ProfileSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 16),
                 _Legend(
-                  colour: context.colors.cool,
+                  colour: context.colors.textFaint,
                   label: t.historyLegendAltitude,
                 ),
               ],
@@ -557,11 +557,11 @@ class _ProfileChart extends StatelessWidget {
             spots: altitudeSpots,
             isCurved: true,
             barWidth: 1.4,
-            color: context.colors.cool.withValues(alpha: 0.8),
+            color: context.colors.textFaint,
             dotData: const FlDotData(show: false),
             belowBarData: BarAreaData(
               show: true,
-              color: context.colors.cool.withValues(alpha: 0.10),
+              color: context.colors.textFaint.withValues(alpha: 0.10),
             ),
           ),
           LineChartBarData(

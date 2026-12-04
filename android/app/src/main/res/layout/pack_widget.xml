@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
-        android:textColor="#8B93A7"
+        android:textColor="#A3A39E"
         android:maxLines="1"
         android:ellipsize="end"
         android:text="" />
@@ -33,14 +33,14 @@
             android:layout_height="wrap_content"
             android:textSize="34sp"
             android:textStyle="bold"
-            android:textColor="#E8EDF7"
+            android:textColor="#F2F2EF"
             android:text="--" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:textColor="#8B93A7"
+            android:textColor="#A3A39E"
             android:layout_marginStart="3dp"
             android:text="%" />
     </LinearLayout>
@@ -50,7 +50,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="13sp"
-        android:textColor="#4C9AFF"
+        android:textColor="#F2F2EF"
         android:maxLines="1"
         android:ellipsize="end"
         android:text="" />
@@ -60,7 +60,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="11sp"
-        android:textColor="#6B7280"
+        android:textColor="#8C8C87"
         android:layout_marginTop="2dp"
         android:maxLines="1"
         android:ellipsize="end"

@@ -49,7 +49,7 @@ internal object HandsFreeRuntime {
     private var pendingPermissions: MethodChannel.Result? = null
     private var permissionUsesLocation = true
     private var pendingAssociation: Setup? = null
-    private var title = "JK BMS +"
+    private var title = "Vatio"
     private var text = "Conectando con la batería"
     private var claimSequence = 0L
     private var appliedClaimSequence = -1L
@@ -122,7 +122,7 @@ internal object HandsFreeRuntime {
                         }
                         "notificationStart" -> {
                             val accepted = claimNotification(
-                                call.argument<String>("title") ?: "JK BMS +",
+                                call.argument<String>("title") ?: "Vatio",
                                 call.argument<String>("text") ?: "",
                                 call.argument<Boolean>("usesLocation") ?: true,
                             )

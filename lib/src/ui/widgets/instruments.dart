@@ -5,22 +5,47 @@ import 'common.dart';
 import 'cockpit.dart';
 
 /// One segment is five percentage points, including a partly filled segment.
+///
+/// Energy available is one of volt's three jobs, so the fill is volt until the
+/// charge gets low enough to be worth a look: amber at [low], red at
+/// [critical]. The defaults are the ride alerts' own thresholds.
 class ChargeSegments extends StatelessWidget {
-  const ChargeSegments({required this.soc, required this.label, super.key});
+  const ChargeSegments({
+    required this.soc,
+    required this.label,
+    this.low = 15,
+    this.critical = 7,
+    super.key,
+  });
   final double soc;
   final String label;
+  final double low;
+  final double critical;
+
+  @visibleForTesting
+  static Color fillFor(
+    AppPalette p,
+    double soc, {
+    double low = 15,
+    double critical = 7,
+  }) {
+    if (soc <= critical) return p.bad;
+    if (soc <= low) return p.watch;
+    return p.volt;
+  }
+
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
     value: '${soc.toStringAsFixed(0)} %',
     child: SizedBox(
-      height: 19,
+      height: 10,
       width: double.infinity,
       child: CustomPaint(
         painter: _ChargePainter(
           fraction: soc.isFinite ? (soc / 100).clamp(0.0, 1.0) : 0,
-          fill: context.colors.good,
-          track: context.colors.hairline,
+          fill: fillFor(context.colors, soc, low: low, critical: critical),
+          track: context.colors.empty,
         ),
       ),
     ),
@@ -39,24 +64,18 @@ class _ChargePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const count = 20;
-    final step = size.width / count;
-    final slant = math.min(7.0, step * 0.4);
+    const gap = 3.0;
+    final step = (size.width + gap) / count;
+    final width = math.max(1.0, step - gap);
     for (var i = 0; i < count; i++) {
-      final x = i * step;
-      final width = math.max(1.0, step - 3);
-      final path = Path()
-        ..moveTo(x + slant, 1)
-        ..lineTo(x + width, 1)
-        ..lineTo(x + width - slant, size.height - 1)
-        ..lineTo(x, size.height - 1)
-        ..close();
-      canvas.drawPath(path, Paint()..color = track);
+      final segment = Rect.fromLTWH(i * step, 0, width, size.height);
+      canvas.drawRect(segment, Paint()..color = track);
       final part = (fraction * count - i).clamp(0.0, 1.0);
       if (part > 0) {
-        canvas.save();
-        canvas.clipRect(Rect.fromLTWH(x, 0, width * part, size.height));
-        canvas.drawPath(path, Paint()..color = fill);
-        canvas.restore();
+        canvas.drawRect(
+          Rect.fromLTWH(segment.left, 0, width * part, size.height),
+          Paint()..color = fill,
+        );
       }
     }
   }
@@ -76,6 +95,8 @@ class RangeInstrument extends StatelessWidget {
     required this.band,
     required this.capacity,
     this.note,
+    this.lowCharge = 15,
+    this.criticalCharge = 7,
     super.key,
   });
   final String rangeLabel;
@@ -85,6 +106,8 @@ class RangeInstrument extends StatelessWidget {
   final String band;
   final String capacity;
   final String? note;
+  final double lowCharge;
+  final double criticalCharge;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -94,76 +117,52 @@ class RangeInstrument extends StatelessWidget {
           final stack =
               constraints.maxWidth < 260 ||
               MediaQuery.textScalerOf(context).scale(16) > 23;
-          final range = InstrumentReading(
-            rangeValue,
-            unit: 'km',
-            size: stack ? 100 : 130,
+          final secondary = TextStyle(
+            fontSize: 14,
+            height: 1.4,
+            color: context.colors.textSecondary,
           );
-          final charge = Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Caption(socLabel),
-              const SizedBox(height: 6),
-              InstrumentReading(
-                soc.toStringAsFixed(0),
-                unit: '%',
-                size: 38,
-                color: context.colors.good,
-              ),
-            ],
+          final charge = InstrumentReading(
+            soc.toStringAsFixed(0),
+            unit: '%',
+            size: 30,
           );
+          final ah = Text(capacity, style: secondary);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(child: Caption(rangeLabel)),
-                  const SportSignature(),
-                ],
+              Caption(rangeLabel),
+              const SizedBox(height: 4),
+              InstrumentReading(
+                rangeValue,
+                unit: 'km',
+                size: stack ? 100 : 112,
               ),
+              const SizedBox(height: 4),
+              Text(band, style: secondary),
               const SizedBox(height: 18),
-              ChargeSegments(soc: soc, label: socLabel),
-              const SizedBox(height: 12),
+              ChargeSegments(
+                soc: soc,
+                label: socLabel,
+                low: lowCharge,
+                critical: criticalCharge,
+              ),
+              const SizedBox(height: 10),
               if (stack) ...[
-                range,
-                const SizedBox(height: 8),
                 charge,
+                const SizedBox(height: 4),
+                ah,
               ] else
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(flex: 3, child: range),
-                    Container(
-                      width: 1,
-                      height: 64,
-                      margin: const EdgeInsets.symmetric(horizontal: 14),
-                      color: context.colors.hairline,
-                    ),
                     Expanded(child: charge),
+                    ah,
                   ],
                 ),
-              const SizedBox(height: 8),
-              Text(
-                band,
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.4,
-                  color: context.colors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Divider(height: 1, color: context.colors.hairline),
-              const SizedBox(height: 12),
-              Text(
-                capacity,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: context.colors.textSecondary,
-                ),
-              ),
               if (note != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     note!,
                     style: TextStyle(fontSize: 13, color: context.colors.watch),

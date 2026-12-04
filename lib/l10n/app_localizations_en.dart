@@ -9,7 +9,7 @@ class AppL10nEn extends AppL10n {
   AppL10nEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'JK BMS +';
+  String get appTitle => 'Vatio';
 
   @override
   String get connectTitle => 'Connect';
@@ -336,6 +336,11 @@ class AppL10nEn extends AppL10n {
   @override
   String cellsHighest(int index, String voltage) {
     return 'Highest: cell $index at $voltage V';
+  }
+
+  @override
+  String cellsWatchOne(int index) {
+    return 'Watch cell $index';
   }
 
   @override
@@ -1145,6 +1150,9 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get tripSpeed => 'Speed';
+
+  @override
+  String get tripRangeLeft => 'Range left';
 
   @override
   String get tripMaxSpeed => 'Top';
@@ -2255,7 +2263,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get connectNotABms =>
-      'It connected, but no BMS reading arrived. That device is almost certainly not a JK BMS. If you believe it is, check the raw frame console in Settings.';
+      'It connected, but no BMS reading arrived. That device is almost certainly not a JK or ANT BMS. If you believe it is, check the raw frame console in Settings.';
 
   @override
   String get connectLinkNeverCameUp =>
@@ -2967,7 +2975,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String licenseRequestMessage(String code, String version) {
-    return 'Hi, I want to activate JK BMS + Pro.\nPhone code: $code\nApp version: $version';
+    return 'Hi, I want to activate Vatio Pro.\nPhone code: $code\nApp version: $version';
   }
 
   @override
@@ -3900,7 +3908,7 @@ class AppL10nEn extends AppL10n {
   String get reportFailed => 'The PDF could not be created.';
 
   @override
-  String get reportShareText => 'Report generated with JK BMS +';
+  String get reportShareText => 'Report generated with Vatio';
 
   @override
   String get certificateVerifyTitle => 'Verify a certificate';
@@ -5027,7 +5035,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get stuckStepForceStop =>
-      'If that is not enough, force-stop the app (Settings > Apps > JK BMS + > Force stop) and open it again.';
+      'If that is not enough, force-stop the app (Settings > Apps > Vatio > Force stop) and open it again.';
 
   @override
   String get stuckStepScanning =>
@@ -5056,7 +5064,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get locationApproximateOnly =>
-      'The app only has approximate location, which cannot measure a ride: every position is hundreds of metres off. Turn on \"Use precise location\" in Settings > Apps > JK BMS + > Permissions > Location, then start the ride again.';
+      'The app only has approximate location, which cannot measure a ride: every position is hundreds of metres off. Turn on \"Use precise location\" in Settings > Apps > Vatio > Permissions > Location, then start the ride again.';
 
   @override
   String get inspectionCaveatRecoveryNoLoad =>

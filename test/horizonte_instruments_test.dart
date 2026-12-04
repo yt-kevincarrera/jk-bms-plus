@@ -112,7 +112,14 @@ void main() {
             child: child!,
           ),
           home: const Scaffold(
-            body: SingleChildScrollView(child: RidingSpeedometer(value: '135')),
+            body: SingleChildScrollView(
+              child: RideHeadline(
+                speedLabel: 'Velocidad',
+                speed: '135',
+                rangeLabel: 'Te quedan',
+                range: '210',
+              ),
+            ),
           ),
         ),
       );

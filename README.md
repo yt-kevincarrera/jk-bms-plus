@@ -1,6 +1,6 @@
-# JK BMS +
+# Vatio
 
-A phone app for a JK (Jikong) Smart BMS over Bluetooth LE. Read-only: it
+A phone app for a JK (Jikong) or ANT smart BMS over Bluetooth LE. Read-only: it
 changes nothing on the BMS and only ever sends it read requests. Code to
 switch a JK02's charging, discharging and balancer exists but is not shipped
 (`bmsWritesShipped` is false). See

@@ -28,7 +28,7 @@ class HandsFreeHostService : Service() {
         HandsFreeRuntime.initialize(this)
         instance = this
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "JK BMS · Conexión automática", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_ID, "Vatio · Conexión automática", NotificationManager.IMPORTANCE_LOW)
                 .apply { setSound(null, null); enableVibration(false) },
         )
     }
@@ -75,7 +75,7 @@ class HandsFreeHostService : Service() {
             Intent(this, HandsFreePauseReceiver::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, CHANNEL_ID)
-            .setSmallIcon(applicationInfo.icon)
+            .setSmallIcon(R.drawable.ic_stat_vatio)
             .setContentTitle(HandsFreeRuntime.notificationTitle())
             .setContentText(HandsFreeRuntime.notificationText())
             .setContentIntent(open)

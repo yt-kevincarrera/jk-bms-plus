@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celda: propuesta de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Página */
+  --page: #0b0b0c;
+  --page-ink: #ededea;
+  --page-dim: #8e8e8a;
+  --page-line: #242426;
+
+  /* App, oscuro: grafito neutro, sin tinte */
+  --bg: #111112;
+  --raised: #1a1a1c;
+  --high: #242427;
+  --line: #2c2c2f;
+  --ink: #f2f2ef;
+  --ink-2: #a3a39e;
+  --ink-3: #8c8c87;
+  --volt: #d4f53c;      /* marca: solo 3 usos */
+  --on-volt: #121400;
+  --watch: #f2b440;
+  --bad: #ff6b5e;
+  --cold: #8cc2ff;
+  --empty: #2a2a2d;
+}
+.light {
+  --bg: #f3f3ef;
+  --raised: #ffffff;
+  --high: #e6e6e1;
+  --line: #dcdcd6;
+  --ink: #141414;
+  --ink-2: #5d5d58;
+  --ink-3: #6b6b66;
+  --volt: #141414;      /* en claro la marca cede: la tinta manda */
+  --on-volt: #f3f3ef;
+  --watch: #9a5c00;
+  --bad: #c0352b;
+  --empty: #dcdcd6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--page);
+  color: var(--page-ink);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.num { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 1; }
+
+/* ---------- Página ---------- */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+header.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--page-line); }
+.hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 112px; line-height: .85; letter-spacing: -0.02em; }
+.hero p.tag { color: var(--page-dim); font-size: 20px; margin-top: 14px; max-width: 34ch; }
+.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--page-dim); font-weight: 600; }
+
+section { padding: 64px 0; border-bottom: 1px solid var(--page-line); }
+section > .wrap > h2 { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 44px; line-height: 1; margin: 10px 0 14px; }
+section > .wrap > .lede { color: var(--page-dim); max-width: 64ch; font-size: 17px; }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--page-line); border: 1px solid var(--page-line); margin-top: 32px; }
+.rule { background: var(--page); padding: 24px; }
+.rule b { display: block; font-size: 18px; margin-bottom: 6px; font-weight: 600; }
+.rule span { color: var(--page-dim); font-size: 15px; }
+.rule .k { font-family: 'Barlow Condensed'; font-size: 15px; color: var(--page-dim); letter-spacing: .1em; margin-bottom: 14px; display: block; }
+
+/* Nombres */
+.names { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; margin-top: 32px; }
+.name-card { border: 1px solid var(--page-line); padding: 28px; border-radius: 6px; position: relative; }
+.name-card.pick { border-color: #3a3d22; background: #121309; }
+.name-card .w { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 56px; line-height: 1; }
+.name-card p { color: var(--page-dim); font-size: 15px; margin-top: 10px; }
+.badge { position: absolute; top: 16px; right: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #121400; background: #d4f53c; padding: 3px 8px; border-radius: 3px; }
+
+/* Icono */
+.icon-row { display: grid; grid-template-columns: auto 1fr; gap: 48px; margin-top: 36px; align-items: center; }
+.icon-big { width: 240px; height: 240px; border-radius: 54px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.icon-variants { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
+.iv { text-align: center; font-size: 13px; color: var(--page-dim); }
+.iv .ic { margin: 0 auto 10px; overflow: hidden; }
+.homescreen { margin-top: 36px; background: linear-gradient(160deg, #3b3f46, #1d2026 60%, #2a2320); border-radius: 18px; padding: 28px; display: grid; grid-template-columns: repeat(5, 64px); gap: 22px 26px; justify-content: center; width: fit-content; }
+.app { text-align: center; font-size: 11px; color: #e8e8e8; }
+.app .ic { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 6px; overflow: hidden; }
+.app .ph { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 6px; }
+
+/* Paleta */
+.palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+.sw { border: 1px solid var(--page-line); border-radius: 6px; overflow: hidden; }
+.sw i { display: block; height: 72px; }
+.sw div { padding: 10px 12px; font-size: 13px; }
+.sw div b { display: block; font-weight: 600; font-size: 14px; }
+.sw div span { color: var(--page-dim); }
+
+/* Pantallas */
+.phones { display: flex; flex-wrap: wrap; gap: 40px 32px; margin-top: 40px; justify-content: center; }
+.phone-wrap { display: flex; flex-direction: column; gap: 14px; }
+.phone-wrap > .cap { font-size: 13px; color: var(--page-dim); text-align: center; }
+.phone {
+  width: 360px; height: 760px; border-radius: 40px; padding: 10px;
+  background: #050505; box-shadow: 0 0 0 1px #2a2a2a, 0 40px 80px -30px rgba(0,0,0,.9);
+}
+.screen {
+  width: 100%; height: 100%; border-radius: 31px; overflow: hidden; position: relative;
+  background: var(--bg); color: var(--ink); display: flex; flex-direction: column;
+}
+.status-bar { height: 34px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 13px; font-weight: 600; color: var(--ink); flex: none; }
+.content { flex: 1; overflow: hidden; padding: 6px 20px 0; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 12px; }
+.pack { font-weight: 600; font-size: 17px; }
+.pack small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 500; letter-spacing: .02em; }
+.link { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-2); }
+.okline { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); padding-bottom: 12px; }
+.okline svg { width: 16px; height: 16px; }
+
+.lbl { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.unit { font-family: 'Barlow'; font-weight: 500; color: var(--ink-2); }
+
+.range { display: flex; align-items: flex-end; gap: 8px; margin-top: 4px; }
+.range .num { font-size: 112px; letter-spacing: -0.03em; }
+.range .unit { font-size: 24px; padding-bottom: 14px; }
+.band { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+
+.bar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 18px 0 10px; }
+.bar i { height: 10px; background: var(--empty); border-radius: 1px; }
+.bar i.on { background: var(--volt); }
+.bar.watch i.on { background: var(--watch); }
+.barline { display: flex; justify-content: space-between; align-items: baseline; }
+.barline .num { font-size: 30px; }
+.barline .num .unit { font-size: 15px; margin-left: 2px; }
+.barline .r { font-size: 14px; color: var(--ink-2); }
+
+.charging { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); margin-top: 14px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.charging svg { width: 16px; height: 16px; color: var(--volt); }
+.light .charging svg { color: var(--ink); }
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.trio .num { font-size: 34px; margin-top: 4px; }
+.trio .num .unit { font-size: 14px; margin-left: 3px; }
+
+.rows { padding: 6px 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; font-size: 14px; }
+.row .k { color: var(--ink-2); }
+.row .v { font-weight: 500; }
+.row .v small { color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+.note { font-size: 12px; color: var(--ink-3); margin-top: -4px; }
+
+.cta { position: absolute; left: 20px; right: 20px; bottom: 82px; height: 52px; border-radius: 10px; background: var(--volt); color: var(--on-volt); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; font-size: 16px; }
+.cta svg { width: 18px; height: 18px; }
+
+nav.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg); }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: var(--ink-3); font-weight: 500; position: relative; }
+nav.tabs a svg { width: 22px; height: 22px; }
+nav.tabs a.on { color: var(--ink); font-weight: 600; }
+nav.tabs a.on::before { content: ""; position: absolute; top: -1px; width: 22px; height: 3px; border-radius: 0 0 2px 2px; background: var(--volt); }
+
+/* Celdas */
+.seg { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--raised); border-radius: 8px; padding: 3px; margin-bottom: 20px; }
+.seg span { padding: 7px 18px; font-size: 14px; color: var(--ink-2); border-radius: 6px; font-weight: 500; }
+.seg span.on { background: var(--high); color: var(--ink); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pair .num { font-size: 52px; margin-top: 4px; }
+.pair .num .unit { font-size: 16px; margin-left: 3px; }
+.flag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--watch); margin-top: 6px; }
+.flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--watch); }
+.dev { position: relative; height: 92px; margin: 18px 0 4px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; align-items: center; }
+.dev::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); }
+.dev i { position: relative; justify-self: center; width: 100%; border-radius: 1px; background: var(--ink-3); }
+.dev i.up { align-self: end; margin-bottom: 46px; }
+.dev i.dn { align-self: start; margin-top: 46px; }
+.dev i.w { background: var(--watch); }
+.devlbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-bottom: 14px; }
+.cells { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 2px; }
+.cell { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.cell small { font-size: 11px; color: var(--ink-3); display: block; }
+.cell .num { font-size: 21px; }
+.cell.w .num { color: var(--watch); }
+
+/* Viaje */
+.rec { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.rec .dot { background: var(--volt); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.speed { text-align: center; padding: 6px 0 0; }
+.speed .num { font-size: 168px; letter-spacing: -0.04em; line-height: .85; }
+.speed .unit { font-size: 15px; letter-spacing: .08em; display: block; margin-top: 10px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; padding: 16px 0 14px; border-bottom: 1px solid var(--line); margin-top: 14px; border-top: 1px solid var(--line); }
+.duo .num { font-size: 44px; margin-top: 4px; }
+.duo .num .unit { font-size: 15px; margin-left: 3px; }
+.duo .sub { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.ridehead { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 0 0; }
+.ridehead .num.big { font-size: 120px; letter-spacing: -0.04em; line-height: .9; margin-top: 4px; }
+.ridehead .sub { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.ride-actions { position: absolute; left: 20px; right: 20px; bottom: 24px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+.btn { height: 54px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 16px; }
+.btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+.btn.main { background: var(--volt); color: var(--on-volt); }
+.btn svg { width: 16px; height: 16px; }
+
+/* Antes / después */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 36px; align-items: start; }
+.ba figure { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ba img { width: 340px; border-radius: 28px; box-shadow: 0 0 0 10px #050505, 0 0 0 11px #2a2a2a; }
+.ba figcaption { font-size: 14px; color: var(--page-dim); text-align: center; max-width: 36ch; }
+.ba figcaption b { color: var(--page-ink); font-weight: 600; display: block; font-size: 16px; }
+.count { font-family: 'Barlow Condensed'; font-weight: 600; font-size: 64px; line-height: 1; }
+
+.rulestable { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 15px; }
+.rulestable td { padding: 14px 12px; border-bottom: 1px solid var(--page-line); vertical-align: top; }
+.rulestable td:first-child { width: 160px; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.chip i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.rulestable td:last-child { color: var(--page-dim); }
+
+footer { padding: 48px 0 80px; color: var(--page-dim); font-size: 14px; }
+
+.reveal { opacity: 0; transform: translateY(14px); animation: in .7s cubic-bezier(.2,.7,.2,1) forwards; }
+.d1 { animation-delay: .05s } .d2 { animation-delay: .15s } .d3 { animation-delay: .25s } .d4 { animation-delay: .35s }
+@keyframes in { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } .rec .dot { animation: none; } }
+
+@media (max-width: 860px) {
+  .palette { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .icon-row, .ba { grid-template-columns: 1fr; }
+  .names { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 84px; }
+  .ba img { width: 100%; max-width: 340px; }
+}
+@media (max-width: 400px) {
+  .wrap { padding: 0 16px; }
+  .phone { width: 100%; height: auto; aspect-ratio: 360/760; }
+  .homescreen { grid-template-columns: repeat(4, 56px); gap: 18px 16px; padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 1024 1024">
+      <path d="M 711.2 344.9 A 260 260 0 1 0 711.2 679.1" fill="none" stroke="currentColor" stroke-width="112" stroke-linecap="round"/>
+      <rect x="742" y="460" width="78" height="104" rx="22" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 16l4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-batt" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l2.6 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= PORTADA ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal d1" style="width:150px;height:150px;border-radius:34px;background:#141516;color:#d4f53c;display:grid;place-items:center;box-shadow:0 0 0 1px #26272a">
+      <svg width="150" height="150"><use href="#mark"/></svg>
+    </div>
+    <div>
+      <div class="eyebrow reveal d1">Propuesta de marca · JK BMS + pasa a llamarse</div>
+      <h1 class="reveal d2">Celda</h1>
+      <p class="tag reveal d3">Monitor de batería para motos eléctricas. Lee BMS JK y ANT.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= DIAGNÓSTICO ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">01 · Qué está mal hoy</div>
+    <h2>El color de marca es también el color de "todo bien"</h2>
+    <p class="lede">En <code>theme.dart</code>, <code>good</code> apunta a <code>scheme.primary</code>. Cada estado normal sale pintado de cian, y como casi todo está normal casi siempre, el cian está en todas partes. Encima, fondos, bordes y textos grises también llevan tinte petróleo, así que no hay ni un rincón neutro donde descansar la vista.</p>
+
+    <div class="ba">
+      <figure>
+        <img src="horizonte-r-fidelity-evidence/now-dark.png" alt="Pantalla Ahora actual, con cian en el estado, la barra, la carga, el botón y la navegación">
+        <figcaption><span class="count">11</span><b>elementos en cian o azul</b>estado, icono de ayuda, rayas, barra, carga, rayo, texto de carga, potencia, botón, icono y texto de navegación. Fondo, bordes y grises, todos teñidos.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone" style="width:360px;height:760px">
+          <div class="screen" id="after-now"></div>
+        </div>
+        <figcaption><span class="count" style="color:#d4f53c">3</span><b>elementos en lima</b>la barra de energía, el botón principal y la pestaña activa. Lo demás es grafito y tinta. Si aparece color, es porque algo pasa.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGLAS ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 · El sistema</div>
+    <h2>Lo normal no se colorea. El color se gana.</h2>
+    <div class="rules">
+      <div class="rule"><span class="k">REGLA 1</span><b>Grafito neutro</b><span>Fondos y grises sin tinte. La interfaz se calla para que hablen los números.</span></div>
+      <div class="rule"><span class="k">REGLA 2</span><b>La marca tiene 3 trabajos</b><span>Energía disponible, la acción principal y dónde estás. Nunca un estado.</span></div>
+      <div class="rule"><span class="k">REGLA 3</span><b>"Bien" no tiene color</b><span>Ámbar y rojo existen solo para problemas. Sin verdes de relleno.</span></div>
+      <div class="rule"><span class="k">REGLA 4</span><b>Números de instrumento</b><span>Barlow Condensed recta y tabular. Sin cursiva deportiva: precisión, no videojuego.</span></div>
+    </div>
+
+    <table class="rulestable">
+      <tr><td><span class="chip"><i style="background:#d4f53c"></i>Volt</td><td>Barra de energía, botón principal (uno por pantalla), indicador de pestaña, punto de grabación. En modo claro se convierte en tinta negra.</td></tr>
+      <tr><td><span class="chip"><i style="background:#f2b440"></i>Vigilar</td><td>Algo se sale de lo esperado pero no es urgente: una celda desviada, temperatura alta, señal débil.</td></tr>
+      <tr><td><span class="chip"><i style="background:#ff6b5e"></i>Problema</td><td>Protección activa, alarma del BMS, celda fuera de rango.</td></tr>
+      <tr><td><span class="chip"><i style="background:#8cc2ff"></i>Frío</td><td>Solo temperaturas bajo el límite de carga. Es un estado, no decoración.</td></tr>
+      <tr><td><span class="chip"><i style="background:#f2f2ef;box-shadow:inset 0 0 0 1px #444"></i>Tinta</td><td>Todo lo demás: lecturas, títulos, iconos, bordes en sus tres niveles de gris.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= NOMBRE ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 · Nombre</div>
+    <h2>Dejar "JK" fuera del nombre</h2>
+    <p class="lede"><b>Nota:</b> esta propuesta es anterior a la decisión final. El nombre elegido fue Vatio, con el icono "la V que carga" (ver vatio-mark.svg y vatio.md).</p>
+    <p class="lede">La app ya lee ANT, y lo que la hace distinta no es la marca del BMS sino que ve cada celda y recuerda cada viaje. Un nombre corto que funcione en español y en inglés.</p>
+    <div class="names">
+      <div class="name-card pick">
+        <span class="badge">Recomendado</span>
+        <div class="w">Celda</div>
+        <p>Habla de lo que mejor hace la app: mirar cada celda. Se pronuncia igual en inglés, y su inicial da un icono fuerte. En contexto de batería nadie piensa en la cárcel.</p>
+      </div>
+      <div class="name-card">
+        <div class="w">Vatio</div>
+        <p>El Wh/km es el corazón de la autonomía. Suena bien, pero se queda en la energía y no en el estado del pack.</p>
+      </div>
+      <div class="name-card">
+        <div class="w">Packline</div>
+        <p>Pack más la línea del historial. Claro en inglés, raro en español, y más largo bajo el icono.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ICONO ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 · Icono</div>
+    <h2>Una C que es un medidor y una pila</h2>
+    <p class="lede">El arco abierto es la inicial y también una aguja de carga. El borne en la abertura la convierte en batería. Un solo trazo, un solo color: se lee igual a 24 px que a 240.</p>
+    <div class="icon-row">
+      <div class="icon-big" style="background:#141516;color:#d4f53c"><svg width="240" height="240"><use href="#mark"/></svg></div>
+      <div>
+        <div class="icon-variants">
+          <div class="iv"><div class="ic" style="width:96px;height:96px;border-radius:50%;background:#141516;color:#d4f53c"><svg width="96" height="96"><use href="#mark"/></svg></div>Adaptativo, círculo</div>
+          <div class="iv"><div class="ic" style="width:96px;height:96px;border-radius:28px;background:#141516;color:#d4f53c"><svg width="96" height="96"><use href="#mark"/></svg></div>Adaptativo, squircle</div>
+          <div class="iv"><div class="ic" style="width:96px;height:96px;border-radius:50%;background:#dfe6d2;color:#3c4a12"><svg width="96" height="96"><use href="#mark"/></svg></div>Tema Material You</div>
+          <div class="iv"><div class="ic" style="width:48px;height:48px;border-radius:50%;background:#141516;color:#d4f53c"><svg width="48" height="48"><use href="#mark"/></svg></div>48 px</div>
+          <div class="iv"><div class="ic" style="width:24px;height:24px;color:#ededea"><svg width="24" height="24"><use href="#mark"/></svg></div>Notificación</div>
+        </div>
+        <div class="homescreen" aria-label="Icono en una pantalla de inicio">
+          <div class="app"><div class="ph" style="background:#e8eaed"></div>Fotos</div>
+          <div class="app"><div class="ph" style="background:#4a88f0"></div>Mapas</div>
+          <div class="app"><div class="ic" style="background:#141516;color:#d4f53c"><svg width="56" height="56"><use href="#mark"/></svg></div>Celda</div>
+          <div class="app"><div class="ph" style="background:#25d366"></div>Chat</div>
+          <div class="app"><div class="ph" style="background:#f1f3f4"></div>Reloj</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PALETA ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">05 · Paleta</div>
+    <h2>Grafito, tinta y un voltio</h2>
+    <div class="palette">
+      <div class="sw"><i style="background:#111112"></i><div><b>Fondo</b><span>#111112</span></div></div>
+      <div class="sw"><i style="background:#1a1a1c"></i><div><b>Elevado</b><span>#1A1A1C</span></div></div>
+      <div class="sw"><i style="background:#2c2c2f"></i><div><b>Línea</b><span>#2C2C2F</span></div></div>
+      <div class="sw"><i style="background:#a3a39e"></i><div><b>Tinta 2</b><span>#A3A39E</span></div></div>
+      <div class="sw"><i style="background:#f2f2ef"></i><div><b>Tinta</b><span>#F2F2EF</span></div></div>
+      <div class="sw"><i style="background:#d4f53c"></i><div><b>Volt</b><span>#D4F53C · marca</span></div></div>
+      <div class="sw"><i style="background:#f2b440"></i><div><b>Vigilar</b><span>#F2B440</span></div></div>
+      <div class="sw"><i style="background:#ff6b5e"></i><div><b>Problema</b><span>#FF6B5E</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANTALLAS ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">06 · Pantallas</div>
+    <h2>Las mismas lecturas, menos ruido</h2>
+    <p class="lede">Mismos datos que hoy. Las tarjetas con borde desaparecen: la jerarquía la ponen el tamaño y el espacio, y las líneas finas separan grupos. En Batería, la celda 14 está desviada a propósito para enseñar cuándo aparece el ámbar.</p>
+
+    <div class="phones">
+      <div class="phone-wrap"><div class="phone"><div class="screen" id="now-dark"></div></div><div class="cap">Ahora · oscuro</div></div>
+      <div class="phone-wrap"><div class="phone"><div class="screen" id="cells-dark"></div></div><div class="cap">Batería · una celda a vigilar</div></div>
+      <div class="phone-wrap"><div class="phone"><div class="screen" id="ride-dark"></div></div><div class="cap">Viaje · grabando</div></div>
+      <div class="phone-wrap"><div class="phone"><div class="screen light" id="now-light"></div></div><div class="cap">Ahora · claro</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow">07 · Qué cambia en el código</div>
+    <h2>Alcance</h2>
+    <table class="rulestable">
+      <tr><td><b>Tema</b></td><td><code>theme.dart</code>: separar <code>good</code> de <code>primary</code>, superficies neutras, tokens nuevos. Es el cambio que más se nota y el más barato.</td></tr>
+      <tr><td><b>Tipografía</b></td><td>Barlow para la interfaz y Barlow Condensed recta para lecturas. Dos archivos de fuente más; la cursiva actual se retira.</td></tr>
+      <tr><td><b>Pantallas</b></td><td>Quitar tarjetas con borde en Ahora, Batería y Viaje; la cuadrícula de celdas pasa a tabla con gráfico de desviación.</td></tr>
+      <tr><td><b>Nombre</b></td><td>Etiqueta de Android e iOS, <code>appTitle</code> en los .arb, README. El <code>applicationId</code> <code>dev.selector.jk_bms</code> no se toca: las actualizaciones dentro de la app y la firma dependen de él.</td></tr>
+      <tr><td><b>Icono</b></td><td>Nuevo <code>icon.png</code>, primer plano adaptativo y capa monocroma para iconos temáticos de Android 13+.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer><div class="wrap">Propuesta de diseño. Las pantallas son maquetas HTML con datos de ejemplo, no capturas de la app.</div></footer>
+
+<script>
+const nav = (on) => {
+  const items = [['i-gauge','Ahora'],['i-batt','Batería'],['i-route','Viajes'],['i-pulse','Salud'],['i-sliders','Ajustes']];
+  return `<nav class="tabs">${items.map(([i,l]) => `<a class="${l===on?'on':''}"><svg><use href="#${i}"/></svg>${l}</a>`).join('')}</nav>`;
+};
+const sb = `<div class="status-bar"><span>9:41</span><span>5G ▪ 82%</span></div>`;
+const bar = (n, cls='') => `<div class="bar ${cls}">${Array.from({length:20},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+
+const nowScreen = `${sb}
+<div class="content">
+  <div class="top"><div class="pack">ANT 20S<small>72 V · 45 Ah</small></div><div class="link"><span class="dot"></span>Conectado</div></div>
+  <div class="okline"><svg><use href="#i-check"/></svg>Todo en orden</div>
+  <div class="lbl">Autonomía actual estimada</div>
+  <div class="range"><span class="num">49</span><span class="unit">km</span></div>
+  <div class="band">entre 44 y 54 km · a 31 Wh/km</div>
+  ${bar(10)}
+  <div class="barline"><span class="num">48<span class="unit">%</span></span><span class="r">21.6 Ah</span></div>
+  <div class="charging"><svg><use href="#i-bolt"/></svg>Cargando · lleno en 5 h 20 min</div>
+  <div class="trio">
+    <div><div class="lbl">Potencia</div><div class="num">376<span class="unit">W</span></div></div>
+    <div><div class="lbl">Temp.</div><div class="num">30<span class="unit">°C</span></div></div>
+    <div><div class="lbl">Pack</div><div class="num">73.8<span class="unit">V</span></div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="k">Con la batería llena</span><span class="v">108 km<small>98 a 119</small></span></div>
+    <div class="note">Según la capacidad configurada en el BMS, no medida.</div>
+  </div>
+</div>
+<div class="cta"><svg><use href="#i-play"/></svg>Iniciar viaje</div>
+${nav('Ahora')}`;
+
+document.getElementById('after-now').innerHTML = nowScreen;
+document.getElementById('now-dark').innerHTML = nowScreen;
+document.getElementById('now-light').innerHTML = nowScreen;
+
+const cells = [3.690,3.689,3.688,3.690,3.691,3.689,3.690,3.688,3.689,3.690,3.691,3.689,3.690,3.670,3.689,3.690,3.688,3.689,3.690,3.691];
+const avg = 3.689;
+const devBars = cells.map((v,i) => {
+  const d = Math.round((v-avg)*1000);
+  const h = Math.max(2, Math.min(44, Math.abs(d)*2.2));
+  const w = Math.abs(d) >= 10 ? ' w' : '';
+  return `<i class="${d>=0?'up':'dn'}${w}" style="height:${h}px"></i>`;
+}).join('');
+const cellRows = cells.map((v,i) => `<div class="cell${Math.abs(v-avg)>=0.010?' w':''}"><small>${i+1}</small><span class="num">${v.toFixed(3)}</span></div>`).join('');
+
+document.getElementById('cells-dark').innerHTML = `${sb}
+<div class="content">
+  <div class="top"><div class="pack">ANT 20S<small>72 V · 45 Ah</small></div><div class="link"><span class="dot"></span>Conectado</div></div>
+  <div class="seg"><span class="on">Celdas</span><span>Térmico</span></div>
+  <div class="pair">
+    <div><div class="lbl">Delta</div><div class="num">21<span class="unit">mV</span></div><span class="flag">Vigilar celda 14</span></div>
+    <div><div class="lbl">Promedio</div><div class="num">3.689<span class="unit">V</span></div></div>
+  </div>
+  <div class="dev">${devBars}</div>
+  <div class="devlbl"><span>Celda 1</span><span>desviación del promedio</span><span>20</span></div>
+  <div class="cells">${cellRows}</div>
+</div>
+${nav('Batería')}`;
+
+document.getElementById('ride-dark').innerHTML = `${sb}
+<div class="content">
+  <div class="top"><div class="pack" style="font-size:20px">Viaje</div><div class="rec"><span class="dot"></span>Grabando</div></div>
+  <div class="ridehead">
+    <div><div class="lbl">Velocidad</div><div class="num big">35</div><div class="sub">km/h · GPS</div></div>
+    <div><div class="lbl">Te quedan</div><div class="num big">49</div><div class="sub">km · entre 44 y 54</div></div>
+  </div>
+  ${bar(10)}
+  <div class="barline"><span class="num">48<span class="unit">%</span></span><span class="r">21.6 Ah</span></div>
+  <div class="duo">
+    <div><div class="lbl">Distancia</div><div class="num">12.84<span class="unit">km</span></div></div>
+    <div><div class="lbl">En movimiento</div><div class="num">26:45</div><div class="sub">28:00 en total</div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="k">Máxima · promedio</span><span class="v">35 · 29 km/h</span></div>
+    <div class="row"><span class="k">Consumo</span><span class="v">29 Wh/km</span></div>
+  </div>
+</div>
+<div class="ride-actions"><div class="btn ghost"><svg><use href="#i-pause"/></svg>Pausar</div><div class="btn main"><svg><use href="#i-stop"/></svg>Terminar</div></div>`;
+</script>
+</body>
+</html>

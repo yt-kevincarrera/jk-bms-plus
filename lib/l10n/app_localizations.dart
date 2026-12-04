@@ -100,7 +100,7 @@ abstract class AppL10n {
   /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
-  /// **'JK BMS +'**
+  /// **'Vatio'**
   String get appTitle;
 
   /// No description provided for @connectTitle.
@@ -678,6 +678,12 @@ abstract class AppL10n {
   /// In es, this message translates to:
   /// **'Más alta: celda {index} con {voltage} V'**
   String cellsHighest(int index, String voltage);
+
+  /// No description provided for @cellsWatchOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigilar celda {index}'**
+  String cellsWatchOne(int index);
 
   /// No description provided for @cellsSpreadTitle.
   ///
@@ -2010,6 +2016,12 @@ abstract class AppL10n {
   /// In es, this message translates to:
   /// **'Velocidad'**
   String get tripSpeed;
+
+  /// No description provided for @tripRangeLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Te quedan'**
+  String get tripRangeLeft;
 
   /// No description provided for @tripMaxSpeed.
   ///
@@ -3916,7 +3928,7 @@ abstract class AppL10n {
   /// No description provided for @connectNotABms.
   ///
   /// In es, this message translates to:
-  /// **'Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.'**
+  /// **'Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK ni ANT. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.'**
   String get connectNotABms;
 
   /// No description provided for @connectLinkNeverCameUp.
@@ -5086,7 +5098,7 @@ abstract class AppL10n {
   /// No description provided for @licenseRequestMessage.
   ///
   /// In es, this message translates to:
-  /// **'Hola, quiero activar JK BMS + Pro.\nCódigo del teléfono: {code}\nVersión de la app: {version}'**
+  /// **'Hola, quiero activar Vatio Pro.\nCódigo del teléfono: {code}\nVersión de la app: {version}'**
   String licenseRequestMessage(String code, String version);
 
   /// No description provided for @licensePasteTitle.
@@ -6651,7 +6663,7 @@ abstract class AppL10n {
   /// No description provided for @reportShareText.
   ///
   /// In es, this message translates to:
-  /// **'Informe generado con JK BMS +'**
+  /// **'Informe generado con Vatio'**
   String get reportShareText;
 
   /// No description provided for @certificateVerifyTitle.
@@ -8399,7 +8411,7 @@ abstract class AppL10n {
   /// No description provided for @stuckStepForceStop.
   ///
   /// In es, this message translates to:
-  /// **'Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > JK BMS + > Forzar detención) y vuelve a abrirla.'**
+  /// **'Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > Vatio > Forzar detención) y vuelve a abrirla.'**
   String get stuckStepForceStop;
 
   /// No description provided for @stuckStepScanning.
@@ -8447,7 +8459,7 @@ abstract class AppL10n {
   /// No description provided for @locationApproximateOnly.
   ///
   /// In es, this message translates to:
-  /// **'La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > JK BMS + > Permisos > Ubicación, y vuelve a empezar el viaje.'**
+  /// **'La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > Vatio > Permisos > Ubicación, y vuelve a empezar el viaje.'**
   String get locationApproximateOnly;
 
   /// No description provided for @inspectionCaveatRecoveryNoLoad.
