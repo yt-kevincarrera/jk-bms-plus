@@ -334,7 +334,11 @@ class StatusBand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colour = AppTheme.resolve(context, health.color);
+    // A normal pack is not news: the line stays quiet in ink-2 and only a
+    // warning or a fault brings colour in.
+    final colour = health == PackHealth.good
+        ? context.colors.textSecondary
+        : AppTheme.resolve(context, health.color);
     final band = Container(
       width: double.infinity,
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -360,7 +364,9 @@ class StatusBand extends StatelessWidget {
               message,
               style: TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontWeight: health == PackHealth.good
+                    ? FontWeight.w500
+                    : FontWeight.w600,
                 color: colour,
               ),
             ),

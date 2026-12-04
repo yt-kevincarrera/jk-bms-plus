@@ -180,10 +180,6 @@ class _HealthTabState extends State<HealthTab> {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Align(
-                      alignment: Alignment.centerRight,
-                      child: SportSignature(),
-                    ),
                     if (MediaQuery.textScalerOf(context).scale(16) > 23 ||
                         constraints.maxWidth < 280) ...[
                       health,

@@ -97,6 +97,8 @@ abstract final class AppTheme {
             onPrimaryContainer: textPrimary,
             secondary: textPrimary,
             onSecondary: ink,
+            secondaryContainer: surfaceHigh,
+            onSecondaryContainer: textPrimary,
             tertiary: watch,
             onTertiary: ink,
             tertiaryContainer: Color(0xFF3A2E14),
@@ -123,6 +125,8 @@ abstract final class AppTheme {
             onPrimaryContainer: Color(0xFF141414),
             secondary: Color(0xFF141414),
             onSecondary: Color(0xFFF3F3EF),
+            secondaryContainer: Color(0xFFE6E6E1),
+            onSecondaryContainer: Color(0xFF141414),
             tertiary: Color(0xFF8A5200),
             onTertiary: Colors.white,
             tertiaryContainer: Color(0xFFFCEBD0),
@@ -217,7 +221,9 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: Colors.transparent,
+        // Where you are is one of volt's jobs: a short bar over the icon.
+        indicatorColor: p.volt,
+        indicatorShape: const TopBarIndicator(),
         elevation: 0,
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -263,6 +269,13 @@ abstract final class AppTheme {
         fillColor: p.surfaceRaised,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
       ),
+      chipTheme: base.chipTheme.copyWith(
+        showCheckmark: false,
+        side: BorderSide(color: p.hairline),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+      ),
       listTileTheme: ListTileThemeData(
         iconColor: p.textSecondary,
         textColor: p.textPrimary,
@@ -291,4 +304,39 @@ abstract final class AppTheme {
     color: color,
     fontFeatures: tabular,
   );
+}
+
+/// The selected tab's marker: a 22 x 3 bar along the top of the indicator
+/// area, instead of Material's pill behind the icon.
+class TopBarIndicator extends ShapeBorder {
+  const TopBarIndicator({this.width = 22, this.height = 3});
+  final double width;
+  final double height;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  Rect _bar(Rect rect) => Rect.fromLTWH(
+    rect.center.dx - width / 2,
+    rect.top - 6,
+    width,
+    height,
+  );
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => Path()
+    ..addRRect(
+      RRect.fromRectAndRadius(_bar(rect), Radius.circular(height / 2)),
+    );
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      getOuterPath(rect, textDirection: textDirection);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {}
+
+  @override
+  ShapeBorder scale(double t) =>
+      TopBarIndicator(width: width * t, height: height * t);
 }

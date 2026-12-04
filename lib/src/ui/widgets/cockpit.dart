@@ -66,55 +66,19 @@ class InstrumentReading extends StatelessWidget {
   );
 }
 
-/// Three slashes are the recurring mark of the R instrument face.
-class SportSignature extends StatelessWidget {
-  const SportSignature({super.key});
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox(
-      width: 32,
-      height: 12,
-      child: CustomPaint(painter: _SignaturePainter(context.colors.good)),
-    ),
-  );
-}
-
-class _SignaturePainter extends CustomPainter {
-  const _SignaturePainter(this.color);
-  final Color color;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 3;
-    for (var i = 0; i < 3; i++) {
-      final x = 3.0 + i * 10;
-      canvas.drawLine(Offset(x, size.height), Offset(x + 6, 0), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SignaturePainter old) => old.color != color;
-}
-
-/// The main instrument earns a panel. Supporting telemetry uses open strips.
+/// The main instrument's place on a screen. Open space, not a box: size and
+/// spacing give it its rank, and a hairline closes a group where one is
+/// needed.
 class CockpitPanel extends StatelessWidget {
   const CockpitPanel({
     required this.child,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
     super.key,
   });
   final Widget child;
   final EdgeInsetsGeometry padding;
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: context.colors.surfaceRaised,
-      borderRadius: BorderRadius.circular(7),
-      border: Border.all(color: context.colors.hairline),
-    ),
-    child: Padding(padding: padding, child: child),
-  );
+  Widget build(BuildContext context) => Padding(padding: padding, child: child);
 }
 
 @immutable

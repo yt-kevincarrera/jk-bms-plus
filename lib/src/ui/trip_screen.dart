@@ -244,6 +244,8 @@ class _TripScreenState extends State<TripScreen> {
                       child: ChargeSegments(
                         soc: snapshot.soc,
                         label: withAge(t.soc),
+                        low: widget.service.alerts.lowChargeWarn,
+                        critical: widget.service.alerts.criticalChargeWarn,
                       ),
                     ),
                   ],

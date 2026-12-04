@@ -245,6 +245,8 @@ class _NowTabState extends State<NowTab> {
               ? t.rangeBand(low.toStringAsFixed(0), high.toStringAsFixed(0))
               : t.rangeNoneLearned,
           capacity: '${s.remainingCapacityAh.toStringAsFixed(1)} Ah',
+          lowCharge: service.alerts.lowChargeWarn,
+          criticalCharge: service.alerts.criticalChargeWarn,
           note: switch (drift) {
             SocDrift.aheadOfCells => t.socNoteAhead,
             SocDrift.behindCells => t.socNoteBehind,
