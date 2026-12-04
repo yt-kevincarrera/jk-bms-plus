@@ -76,8 +76,11 @@ void main() {
     test('the selected tab is marked by a volt bar in $brightness', () {
       final theme = AppTheme.build(brightness: brightness);
       final nav = theme.navigationBarTheme;
-      expect(nav.indicatorColor, AppTheme.palette(brightness).volt);
-      expect(nav.indicatorShape, isA<TopBarIndicator>());
+      // The shape paints the bar; the fill stays clear (see TopBarIndicator).
+      expect(
+        (nav.indicatorShape! as TopBarIndicator).color,
+        AppTheme.palette(brightness).volt,
+      );
     });
   }
 

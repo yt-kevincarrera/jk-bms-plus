@@ -21,7 +21,7 @@
   "connectNoDevices": "No BMS found yet",
   "connectLocationOff": "The phone's location is switched off. Android returns no Bluetooth scan results without it, even with the permission granted: it reports zero devices and says nothing. Turn it on and scan again.",
   "connectOtherDevices": "Other devices nearby",
-  "connectOtherDevicesHint": "Nothing is hidden. If your BMS has a different name — renamed in the official app, or a model that does not advertise one — it is in this list. Look for the strongest signal and try it.",
+  "connectOtherDevicesHint": "Nothing is hidden. If your BMS has a different name (renamed in the official app, or a model that does not advertise one), it is in this list. Look for the strongest signal and try it.",
   "connectLikelyBms": "likely BMS",
   "connectByService": "advertises the JK service",
   "brandAskTitle": "Which BMS is this?",
@@ -69,7 +69,7 @@
   "tabThermal": "Thermal",
   "tabHistory": "Trips",
   "tabSystem": "System",
-  "demoBanner": "DEMO — simulated pack, no BMS connected",
+  "demoBanner": "DEMO: simulated pack, no BMS connected",
   "demoTitle": "Demo mode",
   "demoExplanation": "A simulated 20S pack is generating real 300-byte frames. They go through the same checksum, reassembly and parser the hardware will, so these screens are wired exactly as they will be in the field. The values themselves are modelled, not measured.",
   "demoScenarioRiding": "Riding",
@@ -619,7 +619,7 @@
     }
   },
   "adviceSocCounterAheadTitle": "The charge percentage is ahead of the pack",
-  "adviceSocCounterAheadBody": "The BMS says {soc} % while the highest cell sits {gap} V below where a charge ends. That percentage is not measured: the BMS adds up amps over time against the capacity it was configured with, and that counter drifts. It re-anchors itself when you let one charge run all the way to the cutoff. If the gap comes back afterwards, the configured capacity is not this pack's real one — measure it with a capacity test before changing it.",
+  "adviceSocCounterAheadBody": "The BMS says {soc} % while the highest cell sits {gap} V below where a charge ends. That percentage is not measured: the BMS adds up amps over time against the capacity it was configured with, and that counter drifts. It re-anchors itself when you let one charge run all the way to the cutoff. If the gap comes back afterwards, the configured capacity is not this pack's real one. Measure it with a capacity test before changing it.",
   "@adviceSocCounterAheadBody": {
     "placeholders": {
       "gap": {
@@ -631,7 +631,7 @@
     }
   },
   "adviceSocCounterBehindTitle": "There is more charge left than it says",
-  "adviceSocCounterBehindBody": "The BMS says {soc} % while the lowest cell sits {gap} V above where the BMS itself calls empty. There is battery here the screen is not counting. That percentage is not measured: it is amps over time against the configured capacity, and that counter drifts. If it keeps happening, the configured capacity is short of the real one — measure it with a capacity test before changing it.",
+  "adviceSocCounterBehindBody": "The BMS says {soc} % while the lowest cell sits {gap} V above where the BMS itself calls empty. There is battery here the screen is not counting. That percentage is not measured: it is amps over time against the configured capacity, and that counter drifts. If it keeps happening, the configured capacity is short of the real one. Measure it with a capacity test before changing it.",
   "@adviceSocCounterBehindBody": {
     "placeholders": {
       "gap": {
@@ -1072,7 +1072,7 @@
   "updateOpenPermission": "Open settings",
   "updateNotes": "What's new",
   "packsTitle": "Batteries",
-  "packsIntro": "Everything the app measures — capacity, degradation, which cell lags, what a kilometre costs — is about one specific battery. Each pack keeps its own history, so the same phone can be used with several without mixing them.",
+  "packsIntro": "Everything the app measures (capacity, degradation, which cell lags, what a kilometre costs) is about one specific battery. Each pack keeps its own history, so the same phone can be used with several without mixing them.",
   "packsCurrent": "Connected now",
   "packsNone": "None connected",
   "packsKnown": "Known batteries",
@@ -1130,7 +1130,7 @@
   },
   "storedNever": "no stored readings",
   "offlineTitle": "Stored summary",
-  "offlineBanner": "Offline — all of this comes from what was already stored, not from the BMS right now.",
+  "offlineBanner": "Offline. All of this comes from what was already stored, not from the BMS right now.",
   "offlineLastReading": "Last reading",
   "offlineStateOfCharge": "Charge then",
   "offlineTrips": "Rides",

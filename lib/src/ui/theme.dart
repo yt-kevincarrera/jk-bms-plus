@@ -223,8 +223,10 @@ abstract final class AppTheme {
         backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
         // Where you are is one of volt's jobs: a short bar over the icon.
-        indicatorColor: p.volt,
-        indicatorShape: const TopBarIndicator(),
+        // The bar is painted by the shape; the fill stays clear so the
+        // shape's outer path can be the whole pill the ripple clips to.
+        indicatorColor: Colors.transparent,
+        indicatorShape: TopBarIndicator(color: p.volt),
         elevation: 0,
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -326,6 +328,32 @@ abstract final class AppTheme {
         color: p.textSecondary,
         linearTrackColor: p.surfaceHigh,
       ),
+      datePickerTheme: DatePickerThemeData(
+        dayBackgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.textPrimary : null,
+        ),
+        dayForegroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? p.surface
+              : s.contains(WidgetState.disabled)
+              ? p.textFaint
+              : p.textPrimary,
+        ),
+        todayBackgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.textPrimary : null,
+        ),
+        todayForegroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.surface : p.textPrimary,
+        ),
+        todayBorder: BorderSide(color: p.textPrimary),
+        yearBackgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.textPrimary : null,
+        ),
+        yearForegroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? p.surface : p.textPrimary,
+        ),
+        rangeSelectionBackgroundColor: p.surfaceHigh,
+      ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: p.textPrimary,
         selectionColor: p.textPrimary.withValues(alpha: 0.25),
@@ -384,7 +412,16 @@ abstract final class AppTheme {
 /// The selected tab's marker: a 22 x 3 bar along the top of the indicator
 /// area, instead of Material's pill behind the icon.
 class TopBarIndicator extends ShapeBorder {
-  const TopBarIndicator({this.width = 22, this.height = 3});
+  const TopBarIndicator({
+    this.color = Colors.transparent,
+    this.width = 22,
+    this.height = 3,
+  });
+
+  /// The bar's own colour. Painted here rather than by the decoration's
+  /// fill, because NavigationBar also clips its press ripple to this shape's
+  /// outer path, and a 22 x 3 clip left the tap with no visible answer.
+  final Color color;
   final double width;
   final double height;
 
@@ -394,20 +431,34 @@ class TopBarIndicator extends ShapeBorder {
   Rect _bar(Rect rect) =>
       Rect.fromLTWH(rect.center.dx - width / 2, rect.top - 6, width, height);
 
+  /// The whole indicator pill: what the press ripple is clipped to.
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) => Path()
-    ..addRRect(
-      RRect.fromRectAndRadius(_bar(rect), Radius.circular(height / 2)),
-    );
+    ..addRRect(RRect.fromRectAndRadius(rect, Radius.circular(rect.height / 2)));
 
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
       getOuterPath(rect, textDirection: textDirection);
 
   @override
-  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {}
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(_bar(rect), Radius.circular(height / 2)),
+      Paint()..color = color,
+    );
+  }
 
   @override
   ShapeBorder scale(double t) =>
-      TopBarIndicator(width: width * t, height: height * t);
+      TopBarIndicator(color: color, width: width * t, height: height * t);
+
+  @override
+  bool operator ==(Object other) =>
+      other is TopBarIndicator &&
+      other.color == color &&
+      other.width == width &&
+      other.height == height;
+
+  @override
+  int get hashCode => Object.hash(color, width, height);
 }
