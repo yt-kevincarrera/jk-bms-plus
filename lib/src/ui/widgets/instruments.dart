@@ -117,28 +117,29 @@ class RangeInstrument extends StatelessWidget {
           final stack =
               constraints.maxWidth < 260 ||
               MediaQuery.textScalerOf(context).scale(16) > 23;
-          final range = InstrumentReading(
-            rangeValue,
-            unit: 'km',
-            size: stack ? 100 : 130,
+          final secondary = TextStyle(
+            fontSize: 14,
+            height: 1.4,
+            color: context.colors.textSecondary,
           );
-          final charge = Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Caption(socLabel),
-              const SizedBox(height: 6),
-              InstrumentReading(
-                soc.toStringAsFixed(0),
-                unit: '%',
-                size: 38,
-                color: context.colors.good,
-              ),
-            ],
+          final charge = InstrumentReading(
+            soc.toStringAsFixed(0),
+            unit: '%',
+            size: 30,
           );
+          final ah = Text(capacity, style: secondary);
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Caption(rangeLabel),
+              const SizedBox(height: 4),
+              InstrumentReading(
+                rangeValue,
+                unit: 'km',
+                size: stack ? 100 : 112,
+              ),
+              const SizedBox(height: 4),
+              Text(band, style: secondary),
               const SizedBox(height: 18),
               ChargeSegments(
                 soc: soc,
@@ -146,47 +147,22 @@ class RangeInstrument extends StatelessWidget {
                 low: lowCharge,
                 critical: criticalCharge,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
               if (stack) ...[
-                range,
-                const SizedBox(height: 8),
                 charge,
+                const SizedBox(height: 4),
+                ah,
               ] else
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(flex: 3, child: range),
-                    Container(
-                      width: 1,
-                      height: 64,
-                      margin: const EdgeInsets.symmetric(horizontal: 14),
-                      color: context.colors.hairline,
-                    ),
                     Expanded(child: charge),
+                    ah,
                   ],
                 ),
-              const SizedBox(height: 8),
-              Text(
-                band,
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.4,
-                  color: context.colors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Divider(height: 1, color: context.colors.hairline),
-              const SizedBox(height: 12),
-              Text(
-                capacity,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: context.colors.textSecondary,
-                ),
-              ),
               if (note != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     note!,
                     style: TextStyle(fontSize: 13, color: context.colors.watch),

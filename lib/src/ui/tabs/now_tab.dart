@@ -242,7 +242,11 @@ class _NowTabState extends State<NowTab> {
           soc: s.soc,
           socLabel: t.soc,
           band: outlook.hasLearned
-              ? t.rangeBand(low.toStringAsFixed(0), high.toStringAsFixed(0))
+              ? [
+                  t.rangeBand(low.toStringAsFixed(0), high.toStringAsFixed(0)),
+                  if (estimator.hasLearned)
+                    '${estimator.whPerKm.toStringAsFixed(0)} Wh/km',
+                ].join(' · ')
               : t.rangeNoneLearned,
           capacity: '${s.remainingCapacityAh.toStringAsFixed(1)} Ah',
           lowCharge: service.alerts.lowChargeWarn,
@@ -263,17 +267,6 @@ class _NowTabState extends State<NowTab> {
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
           child: _FullPackRange(outlook: outlook, t: t),
         ),
-        if (estimator.hasLearned)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
-            child: Text(
-              '${estimator.whPerKm.toStringAsFixed(0)} Wh/km',
-              style: TextStyle(
-                fontSize: 13,
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ),
         TelemetryStrip(
           items: [
             TelemetryDatum(
@@ -570,7 +563,9 @@ class _TripStripState extends State<_TripStrip> {
               Icon(
                 Icons.chevron_right,
                 size: 18,
-                color: primary ? context.colors.onVolt : context.colors.textFaint,
+                color: primary
+                    ? context.colors.onVolt
+                    : context.colors.textFaint,
               ),
             ],
           ),
@@ -624,7 +619,7 @@ class _FullPackRange extends StatelessWidget {
             ? t.rangeFullNeedsChemistry
             : t.rangeFullUnknown,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           height: 1.35,
           color: context.colors.textFaint,
         ),
@@ -636,36 +631,51 @@ class _FullPackRange extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          t.rangeFull,
-          style: TextStyle(
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.6,
-            color: context.colors.textFaint,
-          ),
-        ),
-        const SizedBox(height: 1),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 12,
+          runSpacing: 2,
           children: [
-            Text(full.toStringAsFixed(0), style: AppTheme.readout(22)),
-            const SizedBox(width: 3),
             Text(
-              'km',
-              style: TextStyle(fontSize: 11, color: context.colors.textFaint),
+              t.rangeFull,
+              style: TextStyle(
+                fontSize: 14,
+                color: context.colors.textSecondary,
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(full.toStringAsFixed(0), style: AppTheme.readout(22)),
+                const SizedBox(width: 3),
+                Text(
+                  'km',
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+                if (band != null) ...[
+                  const SizedBox(width: 8),
+                  Text(
+                    t.rangeFullBand(
+                      band.$1.toStringAsFixed(0),
+                      band.$2.toStringAsFixed(0),
+                    ),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: context.colors.textFaint,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),
-        if (band != null)
-          Text(
-            t.rangeFullBand(
-              band.$1.toStringAsFixed(0),
-              band.$2.toStringAsFixed(0),
-            ),
-            style: TextStyle(fontSize: 10, color: context.colors.textFaint),
-          ),
+        const SizedBox(height: 2),
         Text(
           outlook.fullFromMeasuredCapacity
               ? t.rangeFullFromMeasured
@@ -673,11 +683,9 @@ class _FullPackRange extends StatelessWidget {
               ? t.rangeFullFromBms
               : t.rangeFullFromAdvert,
           style: TextStyle(
-            fontSize: 10,
-            height: 1.3,
-            color: outlook.fullFromMeasuredCapacity
-                ? context.colors.good
-                : context.colors.textFaint,
+            fontSize: 12,
+            height: 1.35,
+            color: context.colors.textFaint,
           ),
         ),
       ],
@@ -756,14 +764,14 @@ Widget _chargeEta(
   final hasTime = left != null && left != Duration.zero;
 
   return Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
     child: Container(
       decoration: BoxDecoration(
-        color: context.colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.colors.hairline),
+        border: Border.symmetric(
+          horizontal: BorderSide(color: context.colors.hairline),
+        ),
       ),
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         children: [
           Icon(Icons.bolt, size: 18, color: context.colors.volt),
@@ -777,8 +785,8 @@ Widget _chargeEta(
                   hasTime ? '${t.etaFull} $label' : label,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.cool,
+                    fontWeight: FontWeight.w500,
+                    color: context.colors.textPrimary,
                   ),
                 ),
                 if (eta.socLooksOptimistic)
@@ -819,7 +827,7 @@ Widget _chargerState(BuildContext context, AppL10n t, BmsSnapshot s) {
   ];
   if (parts.isEmpty) return const SizedBox.shrink();
   return Padding(
-    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+    padding: const EdgeInsets.fromLTRB(18, 8, 18, 0),
     child: Text(
       '${t.nowChargerByBms}: ${parts.join('  ·  ')}',
       style: TextStyle(

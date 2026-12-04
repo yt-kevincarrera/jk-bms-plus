@@ -187,6 +187,7 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
+          fontFamily: 'Barlow',
           color: p.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w600,
@@ -228,6 +229,7 @@ abstract final class AppTheme {
         height: 72,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
+            fontFamily: 'Barlow',
             fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w600
@@ -250,7 +252,11 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: shape,
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(
+            fontFamily: 'Barlow',
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -288,6 +294,7 @@ abstract final class AppTheme {
   }
 
   static TextStyle caption(BuildContext context) => TextStyle(
+    fontFamily: 'Barlow',
     fontSize: 12,
     fontWeight: FontWeight.w500,
     letterSpacing: 0.25,
@@ -316,12 +323,8 @@ class TopBarIndicator extends ShapeBorder {
   @override
   EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
 
-  Rect _bar(Rect rect) => Rect.fromLTWH(
-    rect.center.dx - width / 2,
-    rect.top - 6,
-    width,
-    height,
-  );
+  Rect _bar(Rect rect) =>
+      Rect.fromLTWH(rect.center.dx - width / 2, rect.top - 6, width, height);
 
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) => Path()
