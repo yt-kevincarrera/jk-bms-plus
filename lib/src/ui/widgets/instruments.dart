@@ -15,6 +15,7 @@ class ChargeSegments extends StatelessWidget {
     required this.label,
     this.low = 15,
     this.critical = 7,
+    this.stale = false,
     super.key,
   });
   final double soc;
@@ -22,16 +23,22 @@ class ChargeSegments extends StatelessWidget {
   final double low;
   final double critical;
 
+  /// The reading is old. Volt says "this is your energy now", which an old
+  /// figure cannot; a low or critical charge still warns, since it only
+  /// drops while nobody is looking.
+  final bool stale;
+
   @visibleForTesting
   static Color fillFor(
     AppPalette p,
     double soc, {
     double low = 15,
     double critical = 7,
+    bool stale = false,
   }) {
     if (soc <= critical) return p.bad;
     if (soc <= low) return p.watch;
-    return p.volt;
+    return stale ? p.textFaint : p.volt;
   }
 
   @override
@@ -44,7 +51,13 @@ class ChargeSegments extends StatelessWidget {
       child: CustomPaint(
         painter: _ChargePainter(
           fraction: soc.isFinite ? (soc / 100).clamp(0.0, 1.0) : 0,
-          fill: fillFor(context.colors, soc, low: low, critical: critical),
+          fill: fillFor(
+            context.colors,
+            soc,
+            low: low,
+            critical: critical,
+            stale: stale,
+          ),
           track: context.colors.empty,
         ),
       ),

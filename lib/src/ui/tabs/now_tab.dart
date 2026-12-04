@@ -271,10 +271,6 @@ class _NowTabState extends State<NowTab> {
         if (s.isCharging) _chargeEta(context, t, s, service),
         if (s.isCharging || s.chargerPlugged == true)
           _chargerState(context, t, s),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-          child: _FullPackRange(outlook: outlook, t: t),
-        ),
         TelemetryStrip(
           items: [
             TelemetryDatum(
@@ -297,6 +293,10 @@ class _NowTabState extends State<NowTab> {
             ),
           ],
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+          child: _FullPackRange(outlook: outlook, t: t),
+        ),
         _TripStrip(service: service, settings: widget.settings),
         TelemetryStrip(
           size: 28,
@@ -313,8 +313,8 @@ class _NowTabState extends State<NowTab> {
             ),
             TelemetryDatum(
               t.cellDelta,
-              s.deltaCellVoltage.toStringAsFixed(3),
-              unit: 'V',
+              (s.deltaCellVoltage * 1000).round().toString(),
+              unit: 'mV',
               color: _deltaColour(s.deltaCellVoltage),
               note: 'min ${s.minCellIndex} · max ${s.maxCellIndex}',
             ),
@@ -491,8 +491,11 @@ class _TripStripState extends State<_TripStrip> {
           decoration: BoxDecoration(
             color: primary ? context.colors.volt : context.colors.surfaceRaised,
             borderRadius: BorderRadius.circular(8),
+            // Recording is already said by the volt dot and the words; a
+            // volt frame on top was decoration. A pause is a state, so it
+            // keeps its amber edge.
             border: Border.all(
-              color: active
+              color: trip.state == TripState.paused
                   ? tone.withValues(alpha: 0.45)
                   : context.colors.hairline,
             ),

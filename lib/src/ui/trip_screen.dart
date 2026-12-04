@@ -224,6 +224,7 @@ class _TripScreenState extends State<TripScreen> {
                             label: withAge(t.soc),
                             low: widget.service.alerts.lowChargeWarn,
                             critical: widget.service.alerts.criticalChargeWarn,
+                            stale: stale,
                           ),
                           const SizedBox(height: 8),
                           Wrap(

@@ -58,7 +58,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get connectOtherDevicesHint =>
-      'Nothing is hidden. If your BMS has a different name — renamed in the official app, or a model that does not advertise one — it is in this list. Look for the strongest signal and try it.';
+      'Nothing is hidden. If your BMS has a different name (renamed in the official app, or a model that does not advertise one), it is in this list. Look for the strongest signal and try it.';
 
   @override
   String get connectLikelyBms => 'likely BMS';
@@ -152,7 +152,7 @@ class AppL10nEn extends AppL10n {
   String get tabSystem => 'System';
 
   @override
-  String get demoBanner => 'DEMO — simulated pack, no BMS connected';
+  String get demoBanner => 'DEMO: simulated pack, no BMS connected';
 
   @override
   String get demoTitle => 'Demo mode';
@@ -1347,7 +1347,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String adviceSocCounterAheadBody(String gap, String soc) {
-    return 'The BMS says $soc % while the highest cell sits $gap V below where a charge ends. That percentage is not measured: the BMS adds up amps over time against the capacity it was configured with, and that counter drifts. It re-anchors itself when you let one charge run all the way to the cutoff. If the gap comes back afterwards, the configured capacity is not this pack\'s real one — measure it with a capacity test before changing it.';
+    return 'The BMS says $soc % while the highest cell sits $gap V below where a charge ends. That percentage is not measured: the BMS adds up amps over time against the capacity it was configured with, and that counter drifts. It re-anchors itself when you let one charge run all the way to the cutoff. If the gap comes back afterwards, the configured capacity is not this pack\'s real one. Measure it with a capacity test before changing it.';
   }
 
   @override
@@ -1356,7 +1356,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String adviceSocCounterBehindBody(String gap, String soc) {
-    return 'The BMS says $soc % while the lowest cell sits $gap V above where the BMS itself calls empty. There is battery here the screen is not counting. That percentage is not measured: it is amps over time against the configured capacity, and that counter drifts. If it keeps happening, the configured capacity is short of the real one — measure it with a capacity test before changing it.';
+    return 'The BMS says $soc % while the lowest cell sits $gap V above where the BMS itself calls empty. There is battery here the screen is not counting. That percentage is not measured: it is amps over time against the configured capacity, and that counter drifts. If it keeps happening, the configured capacity is short of the real one. Measure it with a capacity test before changing it.';
   }
 
   @override
@@ -2063,7 +2063,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get packsIntro =>
-      'Everything the app measures — capacity, degradation, which cell lags, what a kilometre costs — is about one specific battery. Each pack keeps its own history, so the same phone can be used with several without mixing them.';
+      'Everything the app measures (capacity, degradation, which cell lags, what a kilometre costs) is about one specific battery. Each pack keeps its own history, so the same phone can be used with several without mixing them.';
 
   @override
   String get packsCurrent => 'Connected now';
@@ -2143,7 +2143,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get offlineBanner =>
-      'Offline — all of this comes from what was already stored, not from the BMS right now.';
+      'Offline. All of this comes from what was already stored, not from the BMS right now.';
 
   @override
   String get offlineLastReading => 'Last reading';
