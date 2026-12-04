@@ -75,7 +75,7 @@ class HandsFreeHostService : Service() {
             Intent(this, HandsFreePauseReceiver::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, CHANNEL_ID)
-            .setSmallIcon(applicationInfo.icon)
+            .setSmallIcon(R.drawable.ic_stat_vatio)
             .setContentTitle(HandsFreeRuntime.notificationTitle())
             .setContentText(HandsFreeRuntime.notificationText())
             .setContentIntent(open)

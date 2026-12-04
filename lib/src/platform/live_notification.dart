@@ -158,6 +158,9 @@ class LiveNotification {
       ],
       notificationTitle: title,
       notificationText: text,
+      notificationIcon: const NotificationIcon(
+        metaDataName: 'dev.selector.jk_bms.NOTIFICATION_ICON',
+      ),
     );
     final started = result is ServiceRequestSuccess;
     if (handingOffNative && started) {

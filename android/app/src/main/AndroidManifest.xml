@@ -58,6 +58,11 @@
         android:label="Vatio"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- The status-bar glyph for the live and trip notifications;
+             flutter_foreground_task looks it up by this name. -->
+        <meta-data
+            android:name="dev.selector.jk_bms.NOTIFICATION_ICON"
+            android:resource="@drawable/ic_stat_vatio" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
