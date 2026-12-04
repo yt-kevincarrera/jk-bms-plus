@@ -4,6 +4,13 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
+/// How far from the pack average a cell has to sit before it is worth a
+/// look, in volts. Below it, being the highest or lowest cell is not news.
+const double cellWatchDeviation = 0.015;
+
+/// Past this a cell is a problem, not a curiosity.
+const double cellBadDeviation = 0.035;
+
 /// How far each cell sits from the pack average, as thin bars around a
 /// midline. Cells in line read as faint ticks; only a cell past [watchVolts]
 /// earns amber, and past [badVolts] red, so the one worth a look is found

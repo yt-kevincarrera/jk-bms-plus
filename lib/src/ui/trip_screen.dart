@@ -128,7 +128,15 @@ class _TripScreenState extends State<TripScreen> {
     String withAge(String value) =>
         stale ? '$value  ·  ${_ago(t, age)}' : value;
     final outlook = widget.service.rangeOutlook;
-    final (low, high) = outlook.nowBandKm ?? (0.0, 0.0);
+    // No band when there is no figure to bracket: at the cutoff a learned
+    // range has nothing left, and "entre 0 y 0 km" said nothing.
+    final band = switch (outlook.nowBandKm) {
+      (final low, final high) => t.rangeBand(
+        low.toStringAsFixed(0),
+        high.toStringAsFixed(0),
+      ),
+      null => outlook.hasLearned ? null : t.rangeNoneLearned,
+    };
 
     // Riding is the case this screen exists for, so the awake setting is
     // honoured here too rather than only on the live tab.
@@ -201,14 +209,9 @@ class _TripScreenState extends State<TripScreen> {
                     rangeAvailable: outlook.nowKm != null && !stale,
                     rangeNote: snapshot == null
                         ? null
-                        : withAge(
-                            outlook.hasLearned
-                                ? t.rangeBand(
-                                    low.toStringAsFixed(0),
-                                    high.toStringAsFixed(0),
-                                  )
-                                : t.rangeNoneLearned,
-                          ),
+                        : band == null
+                        ? (stale ? _ago(t, age) : null)
+                        : withAge(band),
                   ),
                   if (snapshot != null)
                     Padding(

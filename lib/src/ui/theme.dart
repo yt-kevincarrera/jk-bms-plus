@@ -270,10 +270,76 @@ abstract final class AppTheme {
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
       ),
+      // Primary is volt, and Material paints primary into every control it
+      // is not told otherwise about. On, chosen and focused are states, so
+      // they are ink; volt keeps its three jobs.
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: p.textPrimary),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? null
+              : s.contains(WidgetState.selected)
+              ? p.surface
+              : p.textSecondary,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? null
+              : s.contains(WidgetState.selected)
+              ? p.textPrimary
+              : p.surfaceHigh,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? Colors.transparent
+              : p.textFaint,
+        ),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? null
+              : s.contains(WidgetState.selected)
+              ? p.textPrimary
+              : p.textSecondary,
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) &&
+                  !s.contains(WidgetState.disabled)
+              ? p.textPrimary
+              : null,
+        ),
+        checkColor: WidgetStatePropertyAll(p.surface),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: p.textPrimary,
+        inactiveTrackColor: p.surfaceHigh,
+        thumbColor: p.textPrimary,
+        overlayColor: p.textPrimary.withValues(alpha: 0.12),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: p.textSecondary,
+        linearTrackColor: p.surfaceHigh,
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: p.textPrimary,
+        selectionColor: p.textPrimary.withValues(alpha: 0.25),
+        selectionHandleColor: p.textPrimary,
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: p.surfaceRaised,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: p.textPrimary, width: 1.5),
+        ),
+        floatingLabelStyle: TextStyle(color: p.textPrimary),
       ),
       chipTheme: base.chipTheme.copyWith(
         showCheckmark: false,
@@ -286,6 +352,7 @@ abstract final class AppTheme {
       listTileTheme: ListTileThemeData(
         iconColor: p.textSecondary,
         textColor: p.textPrimary,
+        selectedColor: p.textPrimary,
       ),
       textTheme: base.textTheme.apply(
         bodyColor: p.textPrimary,

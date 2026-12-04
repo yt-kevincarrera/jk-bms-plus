@@ -16,6 +16,7 @@ import 'support/fakes.dart';
 Future<BmsService> _service(
   WidgetTester tester, {
   required bool learned,
+  double soc = 48,
 }) async {
   final link = FakeLink();
   final service = (await tester.runAsync(() async {
@@ -41,9 +42,9 @@ Future<BmsService> _service(
         current: -5,
         temperatures: const [30.0, 29.0],
         mosfetTemp: 31,
-        soc: 48,
+        soc: soc,
         soh: 97,
-        remainingCapacityAh: 21.6,
+        remainingCapacityAh: 45 * soc / 100,
         nominalCapacityAh: 45,
         cycleCount: 63,
         cycleCapacityAh: 2843.5,
@@ -129,5 +130,13 @@ void main() {
     expect(headline.range, '--');
     expect(headline.rangeAvailable, isFalse);
     expect(headline.rangeNote, 'Registra viajes para estimar la autonomía.');
+  });
+
+  testWidgets('learned but empty: no band of 0 to 0 km', (tester) async {
+    final service = await _service(tester, learned: true, soc: 0);
+    await _pump(tester, service);
+    final headline = tester.widget<RideHeadline>(find.byType(RideHeadline));
+    expect(headline.range, '--');
+    expect(find.textContaining('entre 0 y 0'), findsNothing);
   });
 }

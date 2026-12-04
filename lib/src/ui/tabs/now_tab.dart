@@ -195,8 +195,6 @@ class _NowTabState extends State<NowTab> {
     final estimator = service.rangeEstimator;
     final outlook = service.rangeOutlook;
 
-    final (low, high) = outlook.nowBandKm ?? (0.0, 0.0);
-
     final status = packStatusOf(s, chemistry: service.cutoffChemistry);
 
     // Whether the charge percentage can be taken at face value. The gauge and
@@ -218,23 +216,29 @@ class _NowTabState extends State<NowTab> {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
-        StatusBand(
-          health: status.health,
-          message: _statusMessage(t, status),
-          // The band is tappable so "why does it say that" has an answer one
-          // finger away, instead of being a colour you learn to ignore.
-          explanation: t.statusExplain,
-          badge: s.balancerActive
-              // Named, not just "working": on its own in the band a bare
-              // state word says nothing about what is doing it.
-              ? Pill(
-                  t.balancerBadge,
-                  color: context.colors.textSecondary,
-                  icon: Icons.bolt,
-                )
-              : null,
+        // An alert on screen speaks for the pack while it lasts; a quiet
+        // "Todo en orden" above it would contradict it.
+        _AlertBanner(
+          service: service,
+          settings: widget.settings,
+          statusIsQuiet: status.health == PackHealth.good,
+          statusLine: StatusBand(
+            health: status.health,
+            message: _statusMessage(t, status),
+            // The band is tappable so "why does it say that" has an answer one
+            // finger away, instead of being a colour you learn to ignore.
+            explanation: t.statusExplain,
+            badge: s.balancerActive
+                // Named, not just "working": on its own in the band a bare
+                // state word says nothing about what is doing it.
+                ? Pill(
+                    t.balancerBadge,
+                    color: context.colors.textSecondary,
+                    icon: Icons.bolt,
+                  )
+                : null,
+          ),
         ),
-        _AlertBanner(service: service, settings: widget.settings),
         const SizedBox(height: 6),
         RangeInstrument(
           rangeLabel: t.rangeCurrent,
@@ -243,7 +247,11 @@ class _NowTabState extends State<NowTab> {
           socLabel: t.soc,
           band: outlook.hasLearned
               ? [
-                  t.rangeBand(low.toStringAsFixed(0), high.toStringAsFixed(0)),
+                  if (outlook.nowBandKm case (final low, final high))
+                    t.rangeBand(
+                      low.toStringAsFixed(0),
+                      high.toStringAsFixed(0),
+                    ),
                   if (estimator.hasLearned)
                     '${estimator.whPerKm.toStringAsFixed(0)} Wh/km',
                 ].join(' · ')
@@ -866,10 +874,20 @@ String _statusMessage(AppL10n t, PackStatus status) {
 /// The buzz is what reaches you while riding; this is what tells you what the
 /// buzz was about when you next look down.
 class _AlertBanner extends StatefulWidget {
-  const _AlertBanner({required this.service, required this.settings});
+  const _AlertBanner({
+    required this.service,
+    required this.settings,
+    required this.statusLine,
+    required this.statusIsQuiet,
+  });
 
   final BmsService service;
   final AppSettings settings;
+
+  /// The pack's own status line, shown when no alert is, and kept beside an
+  /// alert when it has something of its own to say.
+  final Widget statusLine;
+  final bool statusIsQuiet;
 
   @override
   State<_AlertBanner> createState() => _AlertBannerState();
@@ -954,8 +972,16 @@ class _AlertBannerState extends State<_AlertBanner> {
   @override
   Widget build(BuildContext context) {
     final alert = _latest;
-    if (alert == null) return const SizedBox.shrink();
+    if (alert == null) return widget.statusLine;
+    final banner = _banner(context, alert);
+    if (widget.statusIsQuiet) return banner;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [widget.statusLine, banner],
+    );
+  }
 
+  Widget _banner(BuildContext context, _Shown alert) {
     final t = AppL10n.of(context);
     final tone = alert.critical ? context.colors.bad : context.colors.watch;
 

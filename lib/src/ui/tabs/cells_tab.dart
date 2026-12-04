@@ -23,8 +23,8 @@ class CellsTab extends StatelessWidget {
   final BmsService service;
   final BmsSnapshot? snapshot;
 
-  static const double _watchDeviation = 0.015;
-  static const double _badDeviation = 0.035;
+  static const double _watchDeviation = cellWatchDeviation;
+  static const double _badDeviation = cellBadDeviation;
 
   @override
   Widget build(BuildContext context) {

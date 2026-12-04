@@ -8,6 +8,7 @@ import 'package:jk_bms/src/data/database.dart';
 import 'package:jk_bms/src/data/repository.dart';
 import 'package:jk_bms/src/metrics/cell_history.dart';
 import 'package:jk_bms/src/ui/cell_history_screen.dart';
+import 'package:jk_bms/src/ui/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/app_harness.dart';
@@ -190,5 +191,84 @@ void main() {
     await tester.tap(find.text(t.cellHistoryModeDeviation));
     await tester.pump();
     expect(find.text(t.cellHistoryAxisDeviation), findsOneWidget);
+  });
+
+  /// One ten-minute ride with these cells throughout, shown on its screen;
+  /// the colours the chart drew its lines in, and its watch colour.
+  Future<(List<Color?>, Color)> rideLines(
+    WidgetTester tester,
+    List<double> cells,
+  ) async {
+    await tester.runAsync(() async {
+      await db.insertSnapshots([
+        for (var i = 0; i < 600; i++)
+          storedReading(
+            deviceId: 'A',
+            at: t0.add(Duration(seconds: i)),
+            cells: cells,
+            current: -20,
+          ),
+      ]);
+      await db.insertTrip(
+        TripsCompanion.insert(
+          deviceId: const Value('A'),
+          startedAt: t0,
+          endedAt: t0.add(const Duration(minutes: 10)),
+          distanceKm: 5,
+          movingSeconds: 600,
+          totalSeconds: 600,
+          maxSpeedKmh: 40,
+          energyOutWh: 90,
+          energyInWh: 0,
+          startSoc: 80,
+          endSoc: 75,
+          minPackVoltage: 76,
+          maxPackVoltage: 78,
+          maxDischargeCurrent: 30,
+          maxDeltaVolts: 0.03,
+          climbM: 0,
+          descentM: 0,
+        ),
+      );
+    });
+    final trip = (await tester.runAsync(() => db.recentTrips('A')))!.single;
+    final license = await unlockedLicense(tester);
+    await tester.pumpWidget(
+      harness(
+        license,
+        CellHistoryScreen(
+          repository: repo,
+          deviceId: 'A',
+          packName: 'KevinJK',
+          trip: trip,
+        ),
+      ),
+    );
+    for (var i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    final chart = find.byType(LineChart);
+    return (
+      [
+        for (final bar in tester.widget<LineChart>(chart).data.lineBarsData)
+          bar.color,
+      ],
+      tester.element(chart).colors.watch,
+    );
+  }
+
+  testWidgets('a low cell out of line is drawn in amber', (tester) async {
+    final (lines, watch) = await rideLines(tester, cellsAt(3.9, {7: -0.030}));
+    expect(lines, contains(watch));
+  });
+
+  testWidgets('the lowest of cells in line is not news: no amber', (
+    tester,
+  ) async {
+    final (lines, watch) = await rideLines(tester, cellsAt(3.9, {7: -0.004}));
+    expect(lines, isNot(contains(watch)));
   });
 }
