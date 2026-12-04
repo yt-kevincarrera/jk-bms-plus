@@ -89,11 +89,11 @@ rincón neutro.
 | line | `#2C2C2F` | `#DCDCD6` | separadores |
 | ink | `#F2F2EF` | `#141414` | lecturas, títulos, "bien" |
 | ink-2 | `#A3A39E` | `#5D5D58` | etiquetas |
-| ink-3 | `#8C8C87` | `#6B6B66` | texto auxiliar pequeño (≥ 4,5:1) |
+| ink-3 | `#8C8C87` | `#63635E` | texto auxiliar pequeño (≥ 4,5:1) |
 | volt | `#D4F53C` | `#141414` | los tres trabajos de marca |
 | on-volt | `#121400` | `#F3F3EF` | texto sobre volt |
-| watch | `#F2B440` | `#9A5C00` | vigilar |
-| bad | `#FF6B5E` | `#C0352B` | problema |
+| watch | `#F2B440` | `#8A5200` | vigilar |
+| bad | `#FF6B5E` | `#B3302A` | problema |
 | cold | `#8CC2FF` | por definir con ≥ 4,5:1 | frío bajo el límite de carga |
 | empty | `#2A2A2D` | `#DCDCD6` | segmentos vacíos de la barra |
 

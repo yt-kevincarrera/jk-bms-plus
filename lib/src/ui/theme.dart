@@ -7,29 +7,48 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.scheme,
     required this.textFaint,
     required this.cold,
+    required this.empty,
   });
   final ColorScheme scheme;
   final Color textFaint;
   final Color cold;
+
+  /// The unfilled part of an energy bar.
+  final Color empty;
   Color get ink => scheme.surfaceContainerLowest;
   Color get surface => scheme.surface;
   Color get surfaceRaised => scheme.surfaceContainer;
   Color get surfaceHigh => scheme.surfaceContainerHigh;
   Color get hairline => scheme.outlineVariant;
-  Color get good => scheme.primary;
-  Color get goodDim => scheme.primaryContainer;
-  Color get cool => scheme.secondary;
+
+  /// The brand accent. It has three jobs and no others: energy available,
+  /// the one primary action on a screen, and where you are (the selected tab,
+  /// the recording dot). It never marks a state.
+  Color get volt => scheme.primary;
+  Color get onVolt => scheme.onPrimary;
+
+  /// A normal state is not coloured: it reads in ink. Colour is earned by
+  /// something worth looking at, so "good" and plain data share the text
+  /// colour, and only watch, bad and cold carry a hue.
+  Color get good => scheme.onSurface;
+  Color get goodDim => scheme.surfaceContainerHigh;
+  Color get cool => scheme.onSurface;
   Color get watch => scheme.tertiary;
   Color get bad => scheme.error;
   Color get textPrimary => scheme.onSurface;
   Color get textSecondary => scheme.onSurfaceVariant;
   @override
-  AppPalette copyWith({ColorScheme? scheme, Color? textFaint, Color? cold}) =>
-      AppPalette(
-        scheme: scheme ?? this.scheme,
-        textFaint: textFaint ?? this.textFaint,
-        cold: cold ?? this.cold,
-      );
+  AppPalette copyWith({
+    ColorScheme? scheme,
+    Color? textFaint,
+    Color? cold,
+    Color? empty,
+  }) => AppPalette(
+    scheme: scheme ?? this.scheme,
+    textFaint: textFaint ?? this.textFaint,
+    cold: cold ?? this.cold,
+    empty: empty ?? this.empty,
+  );
   @override
   AppPalette lerp(covariant AppPalette? other, double t) => other == null
       ? this
@@ -37,6 +56,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
           scheme: ColorScheme.lerp(scheme, other.scheme, t),
           textFaint: Color.lerp(textFaint, other.textFaint, t)!,
           cold: Color.lerp(cold, other.cold, t)!,
+          empty: Color.lerp(empty, other.empty, t)!,
         );
 }
 
@@ -46,39 +66,40 @@ extension AppThemeContext on BuildContext {
       AppTheme.palette(Theme.of(this).brightness);
 }
 
-/// Horizonte R: petroleum surfaces, ice-blue instruments and short corners.
+/// Vatio: neutral graphite, ink for everything normal, one volt accent.
 abstract final class AppTheme {
   // Stable defaults for pure classification functions and const arguments.
   // Widgets resolve them against their own BuildContext.
-  static const ink = Color(0xFF09171F);
-  static const surface = Color(0xFF09171F);
-  static const surfaceRaised = Color(0xFF132C36);
-  static const surfaceHigh = Color(0xFF203E49);
-  static const hairline = Color(0xFF3B5D6B);
-  static const good = Color(0xFF82E4EE);
-  static const goodDim = Color(0xFF204B58);
-  static const cool = Color(0xFFB6D6FA);
-  static const watch = Color(0xFFFFD184);
-  static const bad = Color(0xFFFFABAB);
-  static const cold = Color(0xFFC4BDFF);
-  static const textPrimary = Color(0xFFEFF8FA);
-  static const textSecondary = Color(0xFFB6CBD3);
-  static const textFaint = Color(0xFFA3BCC6);
+  static const ink = Color(0xFF111112);
+  static const surface = Color(0xFF111112);
+  static const surfaceRaised = Color(0xFF1A1A1C);
+  static const surfaceHigh = Color(0xFF242427);
+  static const hairline = Color(0xFF2C2C2F);
+  static const volt = Color(0xFFD4F53C);
+  static const textPrimary = Color(0xFFF2F2EF);
+  static const good = textPrimary;
+  static const goodDim = surfaceHigh;
+  static const cool = textPrimary;
+  static const watch = Color(0xFFF2B440);
+  static const bad = Color(0xFFFF6B5E);
+  static const cold = Color(0xFF8CC2FF);
+  static const textSecondary = Color(0xFFA3A39E);
+  static const textFaint = Color(0xFF8C8C87);
   static const List<FontFeature> tabular = [FontFeature.tabularFigures()];
 
   static AppPalette palette(Brightness brightness) {
     final dark = brightness == Brightness.dark;
     final scheme = dark
         ? const ColorScheme.dark(
-            primary: good,
-            onPrimary: ink,
-            primaryContainer: goodDim,
+            primary: volt,
+            onPrimary: Color(0xFF121400),
+            primaryContainer: surfaceHigh,
             onPrimaryContainer: textPrimary,
-            secondary: cool,
+            secondary: textPrimary,
             onSecondary: ink,
             tertiary: watch,
             onTertiary: ink,
-            tertiaryContainer: Color(0xFF42351D),
+            tertiaryContainer: Color(0xFF3A2E14),
             onTertiaryContainer: watch,
             error: bad,
             onError: ink,
@@ -86,46 +107,50 @@ abstract final class AppTheme {
             onSurface: textPrimary,
             onSurfaceVariant: textSecondary,
             surfaceContainerLowest: ink,
-            surfaceContainerLow: surface,
+            surfaceContainerLow: Color(0xFF151517),
             surfaceContainer: surfaceRaised,
             surfaceContainerHigh: surfaceHigh,
-            surfaceContainerHighest: surfaceHigh,
-            outline: Color(0xFF7695A3),
+            surfaceContainerHighest: Color(0xFF2A2A2D),
+            outline: Color(0xFF5A5A56),
             outlineVariant: hairline,
           )
         : const ColorScheme.light(
-            primary: Color(0xFF105C75),
-            onPrimary: Colors.white,
-            primaryContainer: Color(0xFFCDE4ED),
-            onPrimaryContainer: Color(0xFF14323F),
-            secondary: Color(0xFF355C90),
-            onSecondary: Colors.white,
-            tertiary: Color(0xFF865000),
+            // In light mode the accent gives way to ink: lime on paper
+            // cannot be read.
+            primary: Color(0xFF141414),
+            onPrimary: Color(0xFFF3F3EF),
+            primaryContainer: Color(0xFFE6E6E1),
+            onPrimaryContainer: Color(0xFF141414),
+            secondary: Color(0xFF141414),
+            onSecondary: Color(0xFFF3F3EF),
+            tertiary: Color(0xFF8A5200),
             onTertiary: Colors.white,
-            tertiaryContainer: Color(0xFFFFE8BF),
-            onTertiaryContainer: Color(0xFF704000),
-            error: Color(0xFFA22332),
+            tertiaryContainer: Color(0xFFFCEBD0),
+            onTertiaryContainer: Color(0xFF6B3F00),
+            error: Color(0xFFB3302A),
             onError: Colors.white,
-            surface: Color(0xFFEAF1F5),
-            onSurface: Color(0xFF14323F),
-            onSurfaceVariant: Color(0xFF4C6573),
-            surfaceContainerLowest: Color(0xFFEAF1F5),
-            surfaceContainerLow: Color(0xFFF3F7F9),
+            surface: Color(0xFFF3F3EF),
+            onSurface: Color(0xFF141414),
+            onSurfaceVariant: Color(0xFF5D5D58),
+            surfaceContainerLowest: Color(0xFFF3F3EF),
+            surfaceContainerLow: Color(0xFFF7F7F4),
             surfaceContainer: Colors.white,
-            surfaceContainerHigh: Color(0xFFD6E5ED),
-            surfaceContainerHighest: Color(0xFFD6E5ED),
-            outline: Color(0xFF6E8A99),
-            outlineVariant: Color(0xFFA3BDCB),
+            surfaceContainerHigh: Color(0xFFE6E6E1),
+            surfaceContainerHighest: Color(0xFFDCDCD6),
+            outline: Color(0xFF8A8A84),
+            outlineVariant: Color(0xFFDCDCD6),
           );
     return AppPalette(
       scheme: scheme,
-      textFaint: dark ? textFaint : const Color(0xFF4C6573),
-      cold: dark ? cold : const Color(0xFF6351A0),
+      textFaint: dark ? textFaint : const Color(0xFF63635E),
+      cold: dark ? cold : const Color(0xFF2F64B0),
+      empty: dark ? const Color(0xFF2A2A2D) : const Color(0xFFDCDCD6),
     );
   }
 
   static Color resolve(BuildContext context, Color color) {
     final p = context.colors;
+    if (color == volt) return p.volt;
     if (color == good) return p.good;
     if (color == goodDim) return p.goodDim;
     if (color == cool) return p.cool;
@@ -140,9 +165,13 @@ abstract final class AppTheme {
 
   static ThemeData build({Brightness brightness = Brightness.dark}) {
     final p = palette(brightness);
-    final base = ThemeData(colorScheme: p.scheme, useMaterial3: true);
+    final base = ThemeData(
+      colorScheme: p.scheme,
+      useMaterial3: true,
+      fontFamily: 'Barlow',
+    );
     const shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.all(Radius.circular(8)),
+      borderRadius: BorderRadius.all(Radius.circular(10)),
     );
     return base.copyWith(
       extensions: [p],
@@ -165,10 +194,8 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: BorderSide(color: p.hairline),
-        ),
+        // Hierarchy comes from size and space, not from boxes.
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: p.surface,
@@ -200,16 +227,16 @@ abstract final class AppTheme {
                 ? FontWeight.w600
                 : FontWeight.w500,
             color: states.contains(WidgetState.selected)
-                ? p.good
-                : p.textSecondary,
+                ? p.textPrimary
+                : p.textFaint,
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             size: 22,
             color: states.contains(WidgetState.selected)
-                ? p.good
-                : p.textSecondary,
+                ? p.textPrimary
+                : p.textFaint,
           ),
         ),
       ),
@@ -257,11 +284,10 @@ abstract final class AppTheme {
   /// Instrument face only for measurements. Null colour inherits the theme.
   static TextStyle readout(double size, {Color? color}) => TextStyle(
     fontFamily: 'BarlowCondensed',
-    fontStyle: FontStyle.italic,
     fontSize: size,
-    height: 1.05,
+    height: 1.0,
     fontWeight: FontWeight.w600,
-    letterSpacing: -0.7,
+    letterSpacing: -0.3,
     color: color,
     fontFeatures: tabular,
   );
