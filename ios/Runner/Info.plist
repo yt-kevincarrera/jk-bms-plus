@@ -7,11 +7,11 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Reads live cell voltages, current and temperatures from your JK BMS over Bluetooth. Nothing is ever written back to the BMS.</string>
+	<string>Reads live cell voltages, current and temperatures from your JK or ANT BMS over Bluetooth. Nothing is ever written back to the BMS.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Records trip distance and altitude so energy use can be reported per kilometre.</string>
 	<key>CFBundleDisplayName</key>
-	<string>JK BMS +</string>
+	<string>Vatio</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -19,7 +19,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>jk_bms</string>
+	<string>Vatio</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

@@ -235,7 +235,7 @@ class _JkBmsAppState extends State<JkBmsApp> {
       child: ListenableBuilder(
         listenable: Listenable.merge([_locale, _settings]),
         builder: (context, _) => MaterialApp(
-          title: 'JK BMS +',
+          title: 'Vatio',
           debugShowCheckedModeBanner: false,
           scaffoldMessengerKey: _messenger,
           theme: AppTheme.build(brightness: Brightness.light),

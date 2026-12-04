@@ -9,7 +9,7 @@ class AppL10nEs extends AppL10n {
   AppL10nEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'JK BMS +';
+  String get appTitle => 'Vatio';
 
   @override
   String get connectTitle => 'Conectar';
@@ -2273,7 +2273,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get connectNotABms =>
-      'Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.';
+      'Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK ni ANT. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.';
 
   @override
   String get connectLinkNeverCameUp =>
@@ -2986,7 +2986,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String licenseRequestMessage(String code, String version) {
-    return 'Hola, quiero activar JK BMS + Pro.\nCódigo del teléfono: $code\nVersión de la app: $version';
+    return 'Hola, quiero activar Vatio Pro.\nCódigo del teléfono: $code\nVersión de la app: $version';
   }
 
   @override
@@ -3927,7 +3927,7 @@ class AppL10nEs extends AppL10n {
   String get reportFailed => 'No se pudo crear el PDF.';
 
   @override
-  String get reportShareText => 'Informe generado con JK BMS +';
+  String get reportShareText => 'Informe generado con Vatio';
 
   @override
   String get certificateVerifyTitle => 'Verificar certificado';
@@ -5055,7 +5055,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get stuckStepForceStop =>
-      'Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > JK BMS + > Forzar detención) y vuelve a abrirla.';
+      'Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > Vatio > Forzar detención) y vuelve a abrirla.';
 
   @override
   String get stuckStepScanning =>
@@ -5086,7 +5086,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get locationApproximateOnly =>
-      'La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > JK BMS + > Permisos > Ubicación, y vuelve a empezar el viaje.';
+      'La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > Vatio > Permisos > Ubicación, y vuelve a empezar el viaje.';
 
   @override
   String get inspectionCaveatRecoveryNoLoad =>

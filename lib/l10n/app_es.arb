@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "JK BMS +",
+  "appTitle": "Vatio",
   "connectTitle": "Conectar",
   "connectOneConnectionWarning": "El BMS acepta una sola conexión Bluetooth a la vez. Cierra la app oficial de tu BMS antes de conectar aquí.",
   "connectScan": "Buscar BMS",
@@ -1213,7 +1213,7 @@
   },
   "offlineBestMeasured": "Mejor medición real",
   "connectWaitingFirst": "Conectando y esperando la primera lectura...",
-  "connectNotABms": "Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.",
+  "connectNotABms": "Se conectó, pero no llegó ninguna lectura de BMS. Casi seguro que ese dispositivo no es un BMS JK ni ANT. Si crees que sí lo es, mira la consola de frames crudos en Ajustes.",
   "connectLinkNeverCameUp": "No se pudo levantar la conexión Bluetooth con la batería en 25 segundos, y la app lo intentó más de una vez. Comprueba que la batería esté encendida y cerca, y que la app oficial de tu BMS esté cerrada del todo, no solo en segundo plano.",
   "connectSilent": "Conectó pero no llegaron lecturas. Si elegiste la marca, prueba con la otra.",
   "connectTalkingUndecoded": "Se conectó y están llegando bytes, pero ninguno se decodifica como un frame JK. Abre la consola con el icono de terminal de arriba: lo que aparezca ahí es lo que hace falta para añadir soporte.",
@@ -1700,7 +1700,7 @@
   "licenseCopyCode": "Copiar código",
   "licenseCopied": "Copiado",
   "licenseCopyRequest": "Copiar mensaje de solicitud",
-  "licenseRequestMessage": "Hola, quiero activar JK BMS + Pro.\nCódigo del teléfono: {code}\nVersión de la app: {version}",
+  "licenseRequestMessage": "Hola, quiero activar Vatio Pro.\nCódigo del teléfono: {code}\nVersión de la app: {version}",
   "@licenseRequestMessage": {
     "placeholders": {
       "code": {
@@ -2391,7 +2391,7 @@
   "reportCertificateButton": "Certificado firmado",
   "reportBuilding": "Preparando el PDF...",
   "reportFailed": "No se pudo crear el PDF.",
-  "reportShareText": "Informe generado con JK BMS +",
+  "reportShareText": "Informe generado con Vatio",
   "certificateVerifyTitle": "Verificar certificado",
   "certificateVerifyIntro": "Pega aquí el código que acompaña a un certificado, o el texto del QR. La app comprueba la firma y te muestra las cifras que se firmaron, todas, con el veredicto que la app saca de ellas.",
   "certificateVerifyHint": "JKC1....",
@@ -3353,7 +3353,7 @@
   "stuckTitle": "El Bluetooth del teléfono parece atascado",
   "stuckBody": "Varios intentos seguidos han fallado con la batería al alcance. Prueba esto en orden y para en cuanto vuelva a conectar:",
   "stuckResetButton": "Reiniciar la conexión Bluetooth de la app",
-  "stuckStepForceStop": "Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > JK BMS + > Forzar detención) y vuelve a abrirla.",
+  "stuckStepForceStop": "Si no basta, fuerza la detención de la app (Ajustes > Aplicaciones > Vatio > Forzar detención) y vuelve a abrirla.",
   "stuckStepScanning": "Después, desactiva «Búsqueda de Bluetooth» (Ajustes > Ubicación > Servicios de ubicación) y apaga y enciende el Bluetooth. Con esa búsqueda activada, apagar el Bluetooth no lo reinicia de verdad.",
   "stuckStepRestart": "Como último recurso, reinicia el teléfono.",
   "stuckAskWhichStep": "Cuando vuelva a conectar, avisa de qué paso lo arregló: eso dice si el fallo está en la app o en Android.",
@@ -3361,7 +3361,7 @@
   "stuckResetRunning": "Reiniciando la conexión Bluetooth de la app…",
   "consoleReportAttempts": "Intentos de conexión, del más reciente al más antiguo",
   "tripNoGpsFixes": "No está llegando el GPS, así que este viaje no está midiendo distancia ni velocidad. La app lo está reintentando. Si sigue así, abre la app un momento con la pantalla encendida y comprueba que la ubicación esté activada.",
-  "locationApproximateOnly": "La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > JK BMS + > Permisos > Ubicación, y vuelve a empezar el viaje.",
+  "locationApproximateOnly": "La app solo tiene permiso de ubicación aproximada, y con eso no se puede medir un viaje: cada posición viene con cientos de metros de error. Activa \"Usar ubicación precisa\" en Ajustes > Aplicaciones > Vatio > Permisos > Ubicación, y vuelve a empezar el viaje.",
   "inspectionCaveatRecoveryNoLoad": "Sin carga fuerte tampoco hay recuperación que medir.",
   "inspectionCaveatEndedBeforeLoad": "La prueba se terminó antes de la carga: ni la caída por celda ni la recuperación se midieron.",
   "inspectionCaveatEndedBeforeRecovery": "La prueba se terminó mientras las celdas volvían: la recuperación no se midió.",

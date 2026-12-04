@@ -178,7 +178,7 @@ class GeolocatorSource implements LocationSource, LocationDiagnostics {
         // saying the same thing.
         foregroundNotificationConfig: ownForegroundService
             ? const ForegroundNotificationConfig(
-                notificationTitle: 'JK BMS +',
+                notificationTitle: 'Vatio',
                 notificationText: 'Recording a trip',
                 notificationChannelName: 'Trip location',
                 enableWakeLock: true,

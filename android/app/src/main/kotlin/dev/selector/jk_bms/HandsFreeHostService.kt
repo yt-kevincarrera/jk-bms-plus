@@ -28,7 +28,7 @@ class HandsFreeHostService : Service() {
         HandsFreeRuntime.initialize(this)
         instance = this
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "JK BMS · Conexión automática", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_ID, "Vatio · Conexión automática", NotificationManager.IMPORTANCE_LOW)
                 .apply { setSound(null, null); enableVibration(false) },
         )
     }

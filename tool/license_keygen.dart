@@ -48,7 +48,7 @@ Future<void> main(List<String> args) async {
 
 void _usage() {
   stderr.writeln('''
-Licence tool for JK BMS +
+Licence tool for Vatio
 
   keygen  --out <seed file> [--force]
       Generate the signing pair. Writes the 32-byte seed (hex) to <seed file>
@@ -209,15 +209,15 @@ Future<void> _issue(Map<String, String> o) async {
 
 String _messageFor(LicensePayload p, String text) {
   final what = switch (p.tier) {
-    LicenseTier.pro => 'JK BMS + Pro, de por vida para este teléfono',
+    LicenseTier.pro => 'Vatio Pro, de por vida para este teléfono',
     LicenseTier.workshop =>
-      'JK BMS + Pro Taller, hasta el ${_date(p.expiresAt!)}',
+      'Vatio Pro Taller, hasta el ${_date(p.expiresAt!)}',
     LicenseTier.credits => [
       if (p.inspectionCredits > 0) '${p.inspectionCredits} chequeo(s)',
       if (p.certificateCredits > 0) '${p.certificateCredits} certificado(s)',
     ].join(' y '),
     LicenseTier.admin =>
-      'JK BMS + acceso total (admin), sin límites ni caducidad',
+      'Vatio acceso total (admin), sin límites ni caducidad',
   };
   final extras = <String>[
     if (p.tier != LicenseTier.credits && p.inspectionCredits > 0)

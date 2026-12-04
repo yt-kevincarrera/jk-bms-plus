@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "JK BMS +",
+  "appTitle": "Vatio",
   "connectTitle": "Connect",
   "connectOneConnectionWarning": "The BMS accepts one Bluetooth connection at a time. Close your BMS's official app before connecting here.",
   "connectScan": "Scan for a BMS",
@@ -1206,7 +1206,7 @@
   },
   "offlineBestMeasured": "Best real measurement",
   "connectWaitingFirst": "Connecting and waiting for the first reading...",
-  "connectNotABms": "It connected, but no BMS reading arrived. That device is almost certainly not a JK BMS. If you believe it is, check the raw frame console in Settings.",
+  "connectNotABms": "It connected, but no BMS reading arrived. That device is almost certainly not a JK or ANT BMS. If you believe it is, check the raw frame console in Settings.",
   "connectLinkNeverCameUp": "The Bluetooth link to the pack did not come up in 25 seconds, and the app tried more than once. Check that the pack is on and nearby, and that your BMS's official app is fully closed, not just in the background.",
   "connectSilent": "Connected but no readings arrived. If you picked the brand, try the other one.",
   "connectTalkingUndecoded": "It connected and bytes are arriving, but none of them decode as a JK frame. Open the console with the terminal icon at the top: what shows up there is what is needed to add support.",
@@ -1591,7 +1591,7 @@
   "licenseCopyCode": "Copy code",
   "licenseCopied": "Copied",
   "licenseCopyRequest": "Copy request message",
-  "licenseRequestMessage": "Hi, I want to activate JK BMS + Pro.\nPhone code: {code}\nApp version: {version}",
+  "licenseRequestMessage": "Hi, I want to activate Vatio Pro.\nPhone code: {code}\nApp version: {version}",
   "@licenseRequestMessage": {
     "placeholders": {
       "code": {
@@ -2263,7 +2263,7 @@
   "reportCertificateButton": "Signed certificate",
   "reportBuilding": "Building the PDF...",
   "reportFailed": "The PDF could not be created.",
-  "reportShareText": "Report generated with JK BMS +",
+  "reportShareText": "Report generated with Vatio",
   "certificateVerifyTitle": "Verify a certificate",
   "certificateVerifyIntro": "Paste the code that came with a certificate, or the text from its QR. The app checks the signature and shows you the figures that were signed, all of them, with the verdict the app draws from them.",
   "certificateVerifyHint": "JKC1....",
@@ -3180,7 +3180,7 @@
   "stuckTitle": "The phone's Bluetooth looks stuck",
   "stuckBody": "Several attempts in a row have failed with the pack within reach. Try these in order, and stop as soon as it connects again:",
   "stuckResetButton": "Restart the app's Bluetooth connection",
-  "stuckStepForceStop": "If that is not enough, force-stop the app (Settings > Apps > JK BMS + > Force stop) and open it again.",
+  "stuckStepForceStop": "If that is not enough, force-stop the app (Settings > Apps > Vatio > Force stop) and open it again.",
   "stuckStepScanning": "Next, turn off \"Bluetooth scanning\" (Settings > Location > Location services), then switch Bluetooth off and on. With that scanning on, switching Bluetooth off does not really restart it.",
   "stuckStepRestart": "As a last resort, restart the phone.",
   "stuckAskWhichStep": "Once it connects again, say which step fixed it: that tells whether the fault is in the app or in Android.",
@@ -3188,7 +3188,7 @@
   "stuckResetRunning": "Restarting the app's Bluetooth connection…",
   "consoleReportAttempts": "Connect attempts, newest first",
   "tripNoGpsFixes": "No GPS is coming in, so this ride is not measuring distance or speed. The app is retrying. If it stays like this, open the app for a moment with the screen on and check that location is on.",
-  "locationApproximateOnly": "The app only has approximate location, which cannot measure a ride: every position is hundreds of metres off. Turn on \"Use precise location\" in Settings > Apps > JK BMS + > Permissions > Location, then start the ride again.",
+  "locationApproximateOnly": "The app only has approximate location, which cannot measure a ride: every position is hundreds of metres off. Turn on \"Use precise location\" in Settings > Apps > Vatio > Permissions > Location, then start the ride again.",
   "inspectionCaveatRecoveryNoLoad": "With no hard pull there was no recovery to measure either.",
   "inspectionCaveatEndedBeforeLoad": "The test was ended before the load: neither per-cell sag nor recovery was measured.",
   "inspectionCaveatEndedBeforeRecovery": "The test was ended while the cells were climbing back: recovery was not measured.",
