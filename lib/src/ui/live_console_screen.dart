@@ -595,7 +595,7 @@ class _StatusStrip extends StatelessWidget {
   };
 
   Color _linkColor(ThemeData theme) => switch (link) {
-    BleLinkState.connected => theme.colorScheme.primary,
+    BleLinkState.connected => theme.colorScheme.onSurface,
     BleLinkState.failed => theme.colorScheme.error,
     _ => theme.colorScheme.onSurfaceVariant,
   };

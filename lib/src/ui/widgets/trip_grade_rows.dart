@@ -75,9 +75,9 @@ class TripGradeRows extends StatelessWidget {
         profile?.downhillKm,
       ];
       final colors = [
-        context.colors.good,
+        context.colors.textPrimary,
+        context.colors.scheme.outline,
         context.colors.textSecondary,
-        context.colors.cool,
       ];
       final total = distances.fold<double>(
         0,

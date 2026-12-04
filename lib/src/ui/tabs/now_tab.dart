@@ -229,7 +229,7 @@ class _NowTabState extends State<NowTab> {
               // state word says nothing about what is doing it.
               ? Pill(
                   t.balancerBadge,
-                  color: context.colors.cool,
+                  color: context.colors.textSecondary,
                   icon: Icons.bolt,
                 )
               : null,
@@ -331,7 +331,7 @@ class _NowTabState extends State<NowTab> {
                     for (final x in history.recent(const Duration(minutes: 5)))
                       x.power,
                   ],
-                  color: context.colors.cool,
+                  color: context.colors.textSecondary,
                 ),
               ],
             ),
@@ -473,7 +473,7 @@ class _TripStripState extends State<_TripStrip> {
     final active = trip.isActive;
     final primary = !active && !widget.service.autoTripWaitingForGps;
     final tone = switch (trip.state) {
-      TripState.recording => context.colors.good,
+      TripState.recording => context.colors.volt,
       TripState.paused => context.colors.watch,
       TripState.idle => context.colors.textSecondary,
     };
@@ -486,7 +486,7 @@ class _TripStripState extends State<_TripStrip> {
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
           decoration: BoxDecoration(
-            color: primary ? context.colors.good : context.colors.surfaceRaised,
+            color: primary ? context.colors.volt : context.colors.surfaceRaised,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: active
@@ -500,7 +500,7 @@ class _TripStripState extends State<_TripStrip> {
               Icon(
                 active ? Icons.fiber_manual_record : Icons.route_outlined,
                 size: 16,
-                color: primary ? context.colors.ink : tone,
+                color: primary ? context.colors.onVolt : tone,
               ),
               const SizedBox(width: 10),
               if (!active)
@@ -515,7 +515,7 @@ class _TripStripState extends State<_TripStrip> {
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: primary
-                              ? context.colors.ink
+                              ? context.colors.onVolt
                               : context.colors.textPrimary,
                         ),
                       ),
@@ -568,7 +568,7 @@ class _TripStripState extends State<_TripStrip> {
               Icon(
                 Icons.chevron_right,
                 size: 18,
-                color: primary ? context.colors.ink : context.colors.textFaint,
+                color: primary ? context.colors.onVolt : context.colors.textFaint,
               ),
             ],
           ),
@@ -764,7 +764,7 @@ Widget _chargeEta(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
       child: Row(
         children: [
-          Icon(Icons.bolt, size: 18, color: context.colors.cool),
+          Icon(Icons.bolt, size: 18, color: context.colors.volt),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

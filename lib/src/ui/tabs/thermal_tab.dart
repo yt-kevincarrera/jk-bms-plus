@@ -107,7 +107,7 @@ class ThermalTab extends StatelessWidget {
                       : t.thermalLegendHottest,
                 ),
                 _Legend(
-                  colour: context.colors.cool,
+                  colour: context.colors.textFaint,
                   label: t.thermalLegendCurrent,
                 ),
               ],
@@ -272,7 +272,7 @@ class _TempCurrentChart extends StatelessWidget {
             spots: scaledCurrent,
             isCurved: true,
             barWidth: 1.4,
-            color: context.colors.cool.withValues(alpha: 0.8),
+            color: context.colors.textFaint,
             dotData: const FlDotData(show: false),
           ),
           LineChartBarData(

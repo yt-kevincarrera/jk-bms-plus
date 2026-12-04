@@ -146,7 +146,7 @@ class _TripScreenState extends State<TripScreen> {
                   TripState.idle => t.tripIdle,
                 },
                 color: switch (trip.state) {
-                  TripState.recording => context.colors.good,
+                  TripState.recording => context.colors.volt,
                   TripState.paused => context.colors.watch,
                   TripState.idle => context.colors.textFaint,
                 },

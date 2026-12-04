@@ -264,7 +264,7 @@ class _CellHistoryScreenState extends State<CellHistoryScreen> {
             if (ext.highest != null && ext.highest != ext.lowest) ...[
               const SizedBox(height: 4),
               _Legend(
-                colour: context.colors.cool,
+                colour: context.colors.textSecondary,
                 label: t.cellHistoryHighest(ext.highest!),
               ),
             ],
@@ -382,7 +382,7 @@ class _CellChart extends StatelessWidget {
         if (c != lowest && c != highest && c != picked)
           line(c, context.colors.textFaint.withValues(alpha: 0.45), 1),
       if (highest case final c? when c != picked)
-        line(c, context.colors.cool, 2.2),
+        line(c, context.colors.textSecondary, 2.2),
       if (lowest case final c? when c != picked)
         line(c, context.colors.watch, 2.2),
       if (picked case final c?) line(c, context.colors.textPrimary, 2.4),
