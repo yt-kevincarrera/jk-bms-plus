@@ -162,6 +162,14 @@
       }
     }
   },
+  "cellsWatchOne": "Watch cell {index}",
+  "@cellsWatchOne": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "cellsSpreadTitle": "Spread",
   "cellsDeviationHint": "The bars show deviation from the average, not absolute voltage: at 3.9 V nominal, twenty identical full bars would tell you nothing.",
   "balancingTitle": "Balancing",

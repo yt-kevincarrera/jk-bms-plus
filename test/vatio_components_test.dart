@@ -86,5 +86,7 @@ void main() {
     final p = AppTheme.palette(Brightness.dark);
     expect(theme.colorScheme.secondaryContainer, p.surfaceHigh);
     expect(theme.chipTheme.showCheckmark, isFalse);
+    // Material tints a chip's icon with primary, which is volt here.
+    expect(theme.chipTheme.iconTheme?.color, p.textSecondary);
   });
 }

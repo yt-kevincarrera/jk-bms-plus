@@ -162,6 +162,14 @@
       }
     }
   },
+  "cellsWatchOne": "Vigilar celda {index}",
+  "@cellsWatchOne": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "cellsSpreadTitle": "Dispersión",
   "cellsDeviationHint": "Las barras muestran la desviación respecto del promedio, no el voltaje absoluto: a 3,9 V nominales veinte barras llenas idénticas no dirían nada.",
   "balancingTitle": "Balanceo",

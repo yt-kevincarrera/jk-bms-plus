@@ -277,6 +277,7 @@ abstract final class AppTheme {
       ),
       chipTheme: base.chipTheme.copyWith(
         showCheckmark: false,
+        iconTheme: IconThemeData(color: p.textSecondary, size: 18),
         side: BorderSide(color: p.hairline),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(8)),

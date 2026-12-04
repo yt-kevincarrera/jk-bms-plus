@@ -339,6 +339,11 @@ class AppL10nEs extends AppL10n {
   }
 
   @override
+  String cellsWatchOne(int index) {
+    return 'Vigilar celda $index';
+  }
+
+  @override
   String get cellsSpreadTitle => 'Dispersión';
 
   @override

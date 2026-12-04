@@ -679,6 +679,12 @@ abstract class AppL10n {
   /// **'Más alta: celda {index} con {voltage} V'**
   String cellsHighest(int index, String voltage);
 
+  /// No description provided for @cellsWatchOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigilar celda {index}'**
+  String cellsWatchOne(int index);
+
   /// No description provided for @cellsSpreadTitle.
   ///
   /// In es, this message translates to:

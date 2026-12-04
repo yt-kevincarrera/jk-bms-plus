@@ -339,6 +339,11 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String cellsWatchOne(int index) {
+    return 'Watch cell $index';
+  }
+
+  @override
   String get cellsSpreadTitle => 'Spread';
 
   @override

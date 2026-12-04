@@ -89,12 +89,16 @@ class TelemetryDatum {
     this.unit,
     this.color,
     this.note,
+    this.noteColor,
   });
   final String label;
   final String value;
   final String? unit;
   final Color? color;
   final String? note;
+
+  /// Only for a note that reports a state (watch, bad); plain notes are ink-2.
+  final Color? noteColor;
 }
 
 class TelemetryStrip extends StatelessWidget {
@@ -158,7 +162,12 @@ class TelemetryStrip extends StatelessWidget {
                                   item.note!,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: context.colors.textSecondary,
+                                    fontWeight: item.noteColor == null
+                                        ? FontWeight.w400
+                                        : FontWeight.w600,
+                                    color:
+                                        item.noteColor ??
+                                        context.colors.textSecondary,
                                   ),
                                 ),
                               ],
