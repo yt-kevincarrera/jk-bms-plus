@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../theme.dart';
+import 'common.dart';
 
 /// Instrument typography without a container or an extra label.
 class InstrumentReading extends StatelessWidget {
@@ -183,78 +184,88 @@ class TelemetryStrip extends StatelessWidget {
         );
 }
 
-class RidingSpeedometer extends StatelessWidget {
-  const RidingSpeedometer({
-    required this.value,
-    this.available = true,
+/// The two figures a rider glances at: how fast, and how far is left. Equal
+/// weight, side by side, so range is never the small print under speed;
+/// stacked once large text would crowd them.
+class RideHeadline extends StatelessWidget {
+  const RideHeadline({
+    required this.speedLabel,
+    required this.speed,
+    required this.rangeLabel,
+    required this.range,
+    this.rangeNote,
+    this.speedAvailable = true,
+    this.rangeAvailable = true,
     super.key,
   });
-  final String value;
-  final bool available;
+
+  final String speedLabel;
+  final String speed;
+  final String rangeLabel;
+  final String range;
+
+  /// The band, or why there is none yet.
+  final String? rangeNote;
+  final bool speedAvailable;
+  final bool rangeAvailable;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-    child: CustomPaint(
-      painter: _SpeedWings(context.colors.good.withValues(alpha: .36)),
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          children: [
-            InstrumentReading(
-              value,
-              alignment: WrapAlignment.center,
-              size: 158,
-              color: available
-                  ? context.colors.textPrimary
-                  : context.colors.textSecondary,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              'km/h · GPS',
-              style: TextStyle(
-                fontSize: 12,
-                letterSpacing: 1.2,
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) {
+    final p = context.colors;
+    Widget half(
+      String label,
+      String value,
+      String unit,
+      bool live,
+      String? note,
+    ) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Caption(label),
+        const SizedBox(height: 4),
+        InstrumentReading(
+          value,
+          size: 84,
+          color: live ? p.textPrimary : p.textSecondary,
         ),
-      ),
-    ),
-  );
-}
-
-class _SpeedWings extends CustomPainter {
-  const _SpeedWings(this.color);
-  final Color color;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.4
-      ..style = PaintingStyle.stroke;
-    for (final flip in [false, true]) {
-      canvas.save();
-      if (flip) {
-        canvas.translate(size.width, 0);
-        canvas.scale(-1, 1);
-      }
-      for (var i = 0; i < 3; i++) {
-        final offset = i * 8.0;
-        canvas.drawPath(
-          Path()
-            ..moveTo(0, size.height * .79 - offset)
-            ..lineTo(size.width * .10, size.height * .74 - offset)
-            ..lineTo(size.width * .17, size.height * .22 - offset),
-          paint,
-        );
-      }
-      canvas.restore();
-    }
+        Text(
+          unit,
+          style: TextStyle(
+            fontSize: 12,
+            letterSpacing: 1.2,
+            color: p.textSecondary,
+          ),
+        ),
+        if (note != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            note,
+            style: TextStyle(fontSize: 13, height: 1.3, color: p.textSecondary),
+          ),
+        ],
+      ],
+    );
+    final left = half(speedLabel, speed, 'km/h · GPS', speedAvailable, null);
+    final right = half(rangeLabel, range, 'km', rangeAvailable, rangeNote);
+    final large = MediaQuery.textScalerOf(context).scale(16) > 23;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+      child: large
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [left, const SizedBox(height: 16), right],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: left),
+                const SizedBox(width: 16),
+                Expanded(child: right),
+              ],
+            ),
+    );
   }
-
-  @override
-  bool shouldRepaint(_SpeedWings old) => old.color != color;
 }
 
 class ChargeJourney extends StatelessWidget {

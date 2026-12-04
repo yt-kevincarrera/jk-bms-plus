@@ -523,6 +523,7 @@
   "tripIdle": "no trip",
   "tripDistance": "Distance",
   "tripSpeed": "Speed",
+  "tripRangeLeft": "Range left",
   "tripMaxSpeed": "Top",
   "tripAvgSpeed": "Average",
   "tripMoving": "Moving",

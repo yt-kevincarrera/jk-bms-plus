@@ -523,6 +523,7 @@
   "tripIdle": "sin viaje",
   "tripDistance": "Distancia",
   "tripSpeed": "Velocidad",
+  "tripRangeLeft": "Te quedan",
   "tripMaxSpeed": "Máxima",
   "tripAvgSpeed": "Promedio",
   "tripMoving": "En movimiento",

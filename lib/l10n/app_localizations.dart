@@ -2017,6 +2017,12 @@ abstract class AppL10n {
   /// **'Velocidad'**
   String get tripSpeed;
 
+  /// No description provided for @tripRangeLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Te quedan'**
+  String get tripRangeLeft;
+
   /// No description provided for @tripMaxSpeed.
   ///
   /// In es, this message translates to:

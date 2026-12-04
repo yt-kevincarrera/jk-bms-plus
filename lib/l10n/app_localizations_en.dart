@@ -1152,6 +1152,9 @@ class AppL10nEn extends AppL10n {
   String get tripSpeed => 'Speed';
 
   @override
+  String get tripRangeLeft => 'Range left';
+
+  @override
   String get tripMaxSpeed => 'Top';
 
   @override
